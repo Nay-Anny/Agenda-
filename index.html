@@ -447,7 +447,7 @@ const U="https://lzsndrziipfhihtvwhte.supabase.co",K="sb_publishable_Z8K90cL9JkL
 const S0=Storage.prototype.setItem,LS=localStorage,poe=(k,v)=>S0.call(LS,k,v),ler=k=>LS.getItem(k);
 document.getElementById("auth")?.remove();
 const A=document.createElement("div");A.id="auth";
-A.innerHTML='<div class="ab"><div class="logo" style="margin:0 0 2px">AGENDA DE VENDAS</div><div class="sub">Controle suas vendas e cobranças</div><div class="seg"><button id="tl" class="on">Entrar</button><button id="tc">Criar conta</button></div><div id="fn" style="display:none"><label>Seu nome</label><input id="an"><label>Nome do seu negócio</label><input id="neg"><label>WhatsApp com DDD</label><input id="zp" type="tel"></div><label>E-mail</label><input id="ae" type="email"><label>Senha</label><input id="ap" type="password"><div id="fc" style="display:none"><label>Confirmar senha</label><input id="ac" type="password"></div><div id="am" class="msg error"></div><button id="ago">ENTRAR</button></div>';
+A.innerHTML='<div class="ab"><div class="logo" style="margin:0 0 2px">AGENDA DE VENDAS</div><div class="sub">Controle suas vendas e cobranças · versão 4</div><div class="seg"><button id="tl" class="on">Entrar</button><button id="tc">Criar conta</button></div><div id="fn" style="display:none"><label>Seu nome</label><input id="an"><label>Nome do seu negócio</label><input id="neg"><label>WhatsApp com DDD</label><input id="zp" type="tel"></div><label>E-mail</label><input id="ae" type="email"><label>Senha</label><input id="ap" type="password"><div id="fc" style="display:none"><label>Confirmar senha</label><input id="ac" type="password"></div><div id="am" class="msg error"></div><button id="ago">ENTRAR</button></div>';
 document.body.appendChild(A);
 const q=i=>A.querySelector("#"+i);
 let T=null,tm;
@@ -471,7 +471,7 @@ function nomeNovo(recarrega){const n=ler("ag_novo");if(!n||recarrega)return;Obje
 Storage.prototype.setItem=function(k,v){S0.call(this,k,v);if(this===LS&&T&&String(k).startsWith(PX)){poe("ag_pend","1");clearTimeout(tm);tm=setTimeout(sobe,1000)}};
 addEventListener("online",()=>{if(T&&ler("ag_pend"))sobe()});
 
-function botaoSair(){const b=document.createElement("button");b.textContent="Sair";b.style.cssText="display:block;width:auto;margin:16px auto 90px";
+function botaoSair(){const b=document.createElement("button");b.textContent="Sair · versão 4";b.style.cssText="display:block;width:auto;margin:16px auto 90px";
  b.onclick=async()=>{if(ler("ag_pend"))await sobe();if(ler("ag_pend"))return alert("Sem internet: conecte antes de sair para não perder dados.");
   LS.removeItem("ag_sessao");LS.removeItem("ag_dono");CH.forEach(k=>LS.removeItem(PX+k));location.reload()};
  (document.getElementById("conteudo")||document.body).after(b)}
@@ -525,7 +525,11 @@ function cor(src){const im=new Image();im.onload=()=>{const cv=document.createEl
   const c=best?[0,1,2].map(j=>Math.round(best[j]/best[3])):[220,220,220];
   if(atual!==src)return;aplica(c);try{localStorage.setItem("ag_cor",JSON.stringify(c))}catch(e){}};im.src=src}
 function ver(){const l=P.logo||null;if(l===atual)return;atual=l;if(l)cor(l);else{aplica(null);try{localStorage.removeItem("ag_cor")}catch(e){}}}
-const R=window.render;window.render=function(){const r=R.apply(this,arguments);ver();return r};
+function semExemplos(){const ex=/^(c[12]|s[12]|f1|n[123]|i\d+)$/;
+ [C,S,I,N,PG,HN,F].forEach(a=>{for(let i=a.length-1;i>=0;i--){const x=a[i];if(x&&["id","client_id","sale_id","inst_id","installment_id","supplier_id"].some(k=>ex.test(x[k]||"")))a.splice(i,1)}});
+ if(/@exemplo\./.test(P.email||""))Object.assign(P,{full_name:"",company_name:"",email:""})}
+const R=window.render;window.render=function(){semExemplos();const r=R.apply(this,arguments);ver();return r};
+render();
 if(P.logo)ver();else try{aplica(JSON.parse(localStorage.getItem("ag_cor")))}catch(e){}
 })();
 </script>
