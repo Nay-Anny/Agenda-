@@ -381,6 +381,9 @@ return `<h3><i class=ic-wallet></i> Controle financeiro</h3><div class="stat g" 
 ir("painel");
 </script>
 <script>
+[C,S,I,N,PG,HN,F].forEach(x=>x.splice(0));Object.assign(P,{full_name:"",company_name:"",email:""});render();
+</script>
+<script>
 function dlg(h){const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px";o.innerHTML='<div style="background:var(--card,#101713);border:1px solid #34463a;border-radius:16px;padding:16px;width:100%;max-width:380px">'+h+'</div>';document.body.appendChild(o);return o}
 function askDo(m,f){const o=dlg('<p style="margin:4px 0 8px">'+esc(m)+'</p><button id=dk>CONFIRMAR</button><button class=secondary id=dc>CANCELAR</button>');o.querySelector("#dk").onclick=()=>{o.remove();f()};o.querySelector("#dc").onclick=()=>o.remove()}
 function askText(m,v,f){const o=dlg('<label>'+esc(m)+'</label><textarea id=dt rows=4></textarea><button id=dk>SALVAR</button><button class=secondary id=dc>CANCELAR</button>');const x=o.querySelector("#dt");x.value=v;o.querySelector("#dk").onclick=()=>{o.remove();f(x.value)};o.querySelector("#dc").onclick=()=>o.remove()}
@@ -440,7 +443,7 @@ A.remove();toast(cr?"Conta de exemplo criada, "+nome+"!":"Login de exemplo concl
 </script>
 <script>
 (()=>{
-const U="https://lzsndrziipfhihtvwhte.supabase.co",K="sb_publishable_Z8K90cL9JkLYsf5dyP_VUQ_4eFd5c3p",P="agenda-vendas-v1-",CH=["meta","C","S","I","N","PG","HN","F"];
+const U="https://lzsndrziipfhihtvwhte.supabase.co",K="sb_publishable_Z8K90cL9JkLYsf5dyP_VUQ_4eFd5c3p",PX="agenda-vendas-v1-",CH=["meta","C","S","I","N","PG","HN","F"];
 const S0=Storage.prototype.setItem,LS=localStorage,poe=(k,v)=>S0.call(LS,k,v),ler=k=>LS.getItem(k);
 document.getElementById("auth")?.remove();
 const A=document.createElement("div");A.id="auth";
@@ -456,25 +459,26 @@ async function api(path,o={},de_novo){
  if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description))||r.status);return j}
 function guarda(j){T={token:j.access_token,refresh:j.refresh_token,id:j.user.id};poe("ag_sessao",JSON.stringify({refresh:T.refresh,id:T.id}))}
 async function renova(){guarda(await api("/auth/v1/token?grant_type=refresh_token",{m:"POST",b:{refresh_token:T.refresh},anon:1}))}
-const local=()=>{const d={};CH.forEach(k=>{const v=ler(P+k);if(v!=null)d[k]=v});return d};
+const local=()=>{const d={};CH.forEach(k=>{const v=ler(PX+k);if(v!=null)d[k]=v});return d};
 async function sobe(){try{await api("/rest/v1/ag_dados?on_conflict=user_id",{m:"POST",b:{user_id:T.id,dados:local()},pref:"resolution=merge-duplicates,return=minimal"});LS.removeItem("ag_pend")}catch(e){}}
 async function sincroniza(){
  if(ler("ag_pend"))return sobe();
  const l=await api("/rest/v1/ag_dados?user_id=eq."+T.id);
  if(!l[0])return sobe();
- let mudou=false;CH.forEach(k=>{const v=l[0].dados[k];if(v!=null&&v!==ler(P+k)){poe(P+k,v);mudou=true}});
- if(mudou)location.reload()}
-Storage.prototype.setItem=function(k,v){S0.call(this,k,v);if(this===LS&&T&&String(k).startsWith(P)){poe("ag_pend","1");clearTimeout(tm);tm=setTimeout(sobe,1000)}};
+ let mudou=false;CH.forEach(k=>{const v=l[0].dados[k];if(v!=null&&v!==ler(PX+k)){poe(PX+k,v);mudou=true}});
+ if(mudou){location.reload();return true}}
+function nomeNovo(recarrega){const n=ler("ag_novo");if(!n||recarrega)return;Object.assign(P,JSON.parse(n));render();setTimeout(()=>LS.removeItem("ag_novo"),2000)}
+Storage.prototype.setItem=function(k,v){S0.call(this,k,v);if(this===LS&&T&&String(k).startsWith(PX)){poe("ag_pend","1");clearTimeout(tm);tm=setTimeout(sobe,1000)}};
 addEventListener("online",()=>{if(T&&ler("ag_pend"))sobe()});
 
 function botaoSair(){const b=document.createElement("button");b.textContent="Sair";b.style.cssText="display:block;width:auto;margin:16px auto 90px";
  b.onclick=async()=>{if(ler("ag_pend"))await sobe();if(ler("ag_pend"))return alert("Sem internet: conecte antes de sair para não perder dados.");
-  LS.removeItem("ag_sessao");LS.removeItem("ag_dono");CH.forEach(k=>LS.removeItem(P+k));location.reload()};
+  LS.removeItem("ag_sessao");LS.removeItem("ag_dono");CH.forEach(k=>LS.removeItem(PX+k));location.reload()};
  (document.getElementById("conteudo")||document.body).after(b)}
 async function dentro(){
  const dono=ler("ag_dono");
- if(dono&&dono!==T.id){CH.forEach(k=>LS.removeItem(P+k));LS.removeItem("ag_pend");poe("ag_dono",T.id);await sincroniza();return location.reload()}
- poe("ag_dono",T.id);A.remove();botaoSair();await sincroniza()}
+ if(dono&&dono!==T.id){CH.forEach(k=>LS.removeItem(PX+k));LS.removeItem("ag_pend");poe("ag_dono",T.id);await sincroniza();return location.reload()}
+ poe("ag_dono",T.id);A.remove();botaoSair();nomeNovo(await sincroniza())}
 
 function modo(c){q("tl").className=c?"":"on";q("tc").className=c?"on":"";q("fn").style.display=q("fc").style.display=c?"block":"none";q("ago").textContent=c?"CRIAR CONTA":"ENTRAR";q("am").textContent=""}
 q("tl").onclick=()=>modo(false);q("tc").onclick=()=>modo(true);
@@ -491,6 +495,7 @@ q("ago").onclick=async()=>{
   if(criar){try{j=await api("/auth/v1/signup",{m:"POST",b:{email:em,password:pw},anon:1})}catch(e){j=null}}
   if(!j||!j.access_token)j=await api("/auth/v1/token?grant_type=password",{m:"POST",b:{email:em,password:pw},anon:1});
   guarda(j);
+  if(criar)poe("ag_novo",JSON.stringify({full_name:nome,company_name:neg,email:em}));
   if(criar){const l=await api("/rest/v1/cm_lojas?id=eq."+T.id+"&select=id");
    if(!l[0])await api("/rest/v1/cm_lojas",{m:"POST",b:{id:T.id,slug:"agenda-"+T.id.slice(0,8),dados:{loja:neg,nome:nome,zap:zp,site:"Agenda de Vendas"},itens:[]},pref:"return=minimal"})}
   if(/^Temp-/.test(pw)){const n=prompt("Senha provisória. Digite a sua nova senha (6 ou mais):");if(n&&n.length>=6)await api("/auth/v1/user",{m:"PUT",b:{password:n}})}
@@ -502,7 +507,7 @@ es.onclick=async()=>{const em=q("ae").value.trim();if(!em)return msg("Digite o s
 
 let s=null;try{s=JSON.parse(ler("ag_sessao"))}catch(e){}
 if(s){T={refresh:s.refresh,id:s.id,token:""};A.remove();botaoSair();
- renova().then(sincroniza).catch(e=>{if(/token|session/i.test(e.message)){LS.removeItem("ag_sessao");location.reload()}})}
+ renova().then(sincroniza).then(nomeNovo).catch(e=>{if(/token|session/i.test(e.message)){LS.removeItem("ag_sessao");location.reload()}})}
 })();
 </script>
 <script>
