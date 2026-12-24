@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestão Comercial</title>
+<meta name="description" content="Gestão para loja de cosméticos: vendas, estoque, clientes e financeiro.">
+<meta name="theme-color" content="#0f3329">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gestão">
+<script>
+try{var t=JSON.parse(localStorage.getItem('gc1:meta')||'{}').settings;if(t&&(t.theme==='dark'||t.theme==='light'))document.documentElement.setAttribute('data-theme',t.theme);}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wm"></div>
+<div class="app">
+  <aside class="side" aria-label="Menu principal">
+    <button class="brand" type="button" data-act="brand-open" title="Personalizar com a sua logo e o nome da loja"><img data-logo src="icons/icon.svg" alt="" width="40" height="40"><div><b id="shop-name">Gestão Comercial</b><span id="shop-tag">Loja de cosméticos</span></div></button>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <div class="content">
+    <header class="topbar">
+      <img class="brand-m" data-logo data-act="brand-open" src="icons/icon.svg" alt="Personalizar loja" width="32" height="32">
+      <h1 class="tt" id="page-title">Início</h1>
+      <span class="grow"></span>
+      <span class="muted datechip" id="today-chip"></span>
+      <button class="btn sm topcta" data-act="goto" data-to="vendas" type="button">Nova venda</button>
+    </header>
+    <main class="main"><div class="page" id="view"></div></main>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Atalhos"></nav>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-h"><h2 id="sheet-title"></h2><button class="iconbtn" data-act="close-sheet" aria-label="Fechar" type="button" id="sheet-x"></button></div>
+  <div class="sheet-b" id="sheet-body"></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <div class="sheet-b">
+    <h2 id="confirm-title"></h2>
+    <p class="muted" id="confirm-text"></p>
+    <div class="row end"><button class="btn ghost" id="confirm-cancel" type="button">Cancelar</button><button class="btn" id="confirm-ok" type="button">Confirmar</button></div>
+  </div>
+</dialog>
+<div id="toasts" role="status" aria-live="polite" popover="manual"></div>
+
+<script src="config.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/util.js"></script>
+<script src="js/db.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/views.js"></script>
+<script src="js/receipt.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/importer.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
