@@ -1,0 +1,2116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestão Comercial</title>
+<meta name="theme-color" content="#0f3329">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYzVhNDYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwZjMzMjkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNikiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHJlY3QgeD0iMTkwIiB5PSIzMTgiIHdpZHRoPSIxMzIiIGhlaWdodD0iMTA0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxyZWN0IHg9IjIwNCIgeT0iMjYyIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNiN2Q0YzciLz4KICAgIDxwYXRoIGQ9Ik0yMTggMjY2VjE5OEwyOTAgMTI4VjI2NloiIGZpbGw9IiNmMDhhYTgiIHN0cm9rZT0iI2YwOGFhOCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDwvZz4KPC9zdmc+Cg==" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+/* =========================================================
+   Gestão Comercial — estilos
+   Para trocar as cores do app, edite as variáveis abaixo.
+   ========================================================= */
+:root {
+  --bg: #f3f6f4; --surface: #ffffff; --surface-2: #edf1ee; --fg: #13201a; --muted: #5b6a62; --line: #e0e7e2;
+  --primary: #133f33; --on-primary: #ffffff; --primary-soft: #e3efe9;
+  --hero-1: #0f3329; --hero-2: #1c5a46; --on-hero: #ffffff; --hero-muted: #b7d4c7; --hero-chip: rgba(255,255,255,.12);
+  --accent: #c2456a; --bar: #86b5a2;
+  --ok: #15803d; --ok-bg: rgba(21,128,61,.12); --warn: #b45309; --warn-bg: rgba(217,119,6,.14); --bad: #b91c1c; --bad-bg: rgba(220,38,38,.12);
+  --focus: #2563eb; --shadow: 0 1px 2px rgba(16,32,26,.06), 0 6px 20px rgba(16,32,26,.05);
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r-sm: 10px; --r: 14px; --r-lg: 20px; --tabbar-h: 64px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1310; --surface: #131e19; --surface-2: #1a2822; --fg: #e7efea; --muted: #8fa39a; --line: #243530;
+    --primary: #2c8467; --primary-soft: #1b3329; --accent: #f08aa8; --bar: #3f7d68;
+    --ok: #4ade80; --ok-bg: rgba(74,222,128,.12); --warn: #fbbf24; --warn-bg: rgba(251,191,36,.12); --bad: #f87171; --bad-bg: rgba(248,113,113,.14);
+    --focus: #7aa7ff; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1310; --surface: #131e19; --surface-2: #1a2822; --fg: #e7efea; --muted: #8fa39a; --line: #243530;
+  --primary: #2c8467; --primary-soft: #1b3329; --accent: #f08aa8; --bar: #3f7d68;
+  --ok: #4ade80; --ok-bg: rgba(74,222,128,.12); --warn: #fbbf24; --warn-bg: rgba(251,191,36,.12); --bad: #f87171; --bad-bg: rgba(248,113,113,.14);
+  --focus: #7aa7ff; --shadow: none; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.grow { flex: 1; min-width: 0; }
+.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- estrutura ---------- */
+.app { min-height: 100vh; }
+.side { display: none; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
+}
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .topbar { background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); }
+}
+.brand-m { border-radius: 9px; }
+.tt { font-size: 18px; }
+.datechip, .topbar .topcta { display: none; }
+.main { padding: 16px 16px calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 28px); }
+.page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border: 0; background: none; color: var(--muted); font-size: 11px; font-weight: 500; text-decoration: none; }
+.tab .ico { padding: 4px 18px; border-radius: 999px; display: grid; }
+.tab[aria-current="page"] { color: var(--primary); }
+.tab[aria-current="page"] .ico { background: var(--primary-soft); }
+
+@media (min-width: 900px) {
+  .app { display: grid; grid-template-columns: 264px minmax(0, 1fr); }
+  .side { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); padding: 20px 14px; }
+  .tabbar { display: none; }
+  .brand-m { display: none; }
+  .topbar { padding: 14px 32px; }
+  .datechip { display: inline; font-size: 14px; }
+  .topbar .topcta { display: inline-flex; }
+  .tt { font-size: 20px; }
+  .main { padding: 24px 32px 48px; }
+}
+
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; min-width: 0; }
+.brand img { border-radius: 11px; flex: none; }
+.brand div { min-width: 0; }
+.brand b { display: block; font-family: var(--font-display); font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+.brand span { font-size: 12px; color: var(--muted); }
+.nav { display: flex; flex-direction: column; gap: 14px; }
+.nav-g { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 10px 4px; }
+.nav a { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px; text-decoration: none; font-weight: 500; }
+.nav a:hover { background: var(--surface-2); }
+.nav a[aria-current="page"] { background: var(--primary); color: var(--on-primary); }
+
+/* ---------- blocos ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card h2 { font-size: 17px; }
+.card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.link { color: var(--primary); font-weight: 600; font-size: 14px; text-decoration: none; }
+.phead { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.pacts, .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row.end { justify-content: flex-end; }
+.grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+
+.hero { background: radial-gradient(120% 140% at 100% 0%, var(--hero-2) 0%, var(--hero-1) 62%); color: var(--on-hero); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.hero-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.hero .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--hero-muted); }
+.hero h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.1; margin: 4px 0; }
+.hero p { color: var(--hero-muted); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: var(--hero-chip); border-radius: var(--r); padding: 12px 14px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.kpi span { font-size: 13px; color: var(--hero-muted); }
+.kpi b { font-family: var(--font-display); font-size: clamp(19px, 4.6vw, 26px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kpi small { font-size: 12px; color: var(--hero-muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: var(--r-sm); padding: 10px 16px; font-weight: 600; background: var(--primary); color: var(--on-primary); text-decoration: none; line-height: 1.2; min-height: 42px; }
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { background: var(--surface-2); filter: none; }
+.btn.light { background: #fff; color: #0f3329; }
+.btn.danger { background: var(--bad); color: #fff; }
+.btn.sm { min-height: 34px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.iconbtn { width: 36px; height: 36px; display: inline-grid; place-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; color: var(--muted); text-decoration: none; }
+.iconbtn:hover { color: var(--fg); background: var(--surface-2); }
+.iconbtn.bad:hover { color: var(--bad); }
+
+label { display: grid; gap: 4px; font-size: 13px; font-weight: 500; color: var(--muted); min-width: 0; }
+input, select, textarea { width: 100%; min-width: 0; font-size: 16px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; min-height: 44px; }
+input[type="checkbox"] { width: auto; min-height: 0; }
+textarea { min-height: 80px; resize: vertical; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.form .full { grid-column: 1 / -1; }
+.chk { display: flex; align-items: center; gap: 8px; color: var(--fg); font-size: 14px; font-weight: 400; }
+.searchbox { position: relative; display: block; }
+.searchbox .i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.searchbox input { padding-left: 40px; }
+.msg { font-size: 14px; color: var(--ok); }
+.msg.bad { color: var(--bad); }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500; }
+.chip.on { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+.list { display: flex; flex-direction: column; }
+.item { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; color: inherit; text-decoration: none; }
+.item:first-child { border-top: 0; }
+.item .grow { overflow-wrap: anywhere; }
+.item .acts { display: flex; gap: 6px; flex: none; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pos { color: var(--ok); font-weight: 600; }
+.neg { color: var(--bad); font-weight: 600; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.badge { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-weight: 700; font-family: var(--font-display); flex: none; }
+.empty { border: 1.5px dashed var(--line); border-radius: var(--r); padding: 20px; color: var(--muted); text-align: center; }
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.quick button { background: var(--surface-2); border: 0; border-radius: var(--r); padding: 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; }
+.quick button:hover { background: var(--line); }
+@media (min-width: 900px) { .quick { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* ---------- vendas ---------- */
+.pdv { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .pdv { grid-template-columns: minmax(0, 1.5fr) minmax(330px, 1fr); align-items: start; } .cart { position: sticky; top: 84px; } }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tile { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 104px; }
+.tile:hover:not(:disabled) { border-color: var(--primary); }
+.tile:disabled { opacity: .5; cursor: not-allowed; }
+.tile b { font-size: 14px; line-height: 1.25; }
+.tile span { font-size: 13px; color: var(--muted); }
+.tile .price { font-family: var(--font-display); font-weight: 700; color: var(--fg); margin-top: auto; font-size: 15px; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; flex: none; }
+.stepper button { width: 34px; height: 34px; border: 0; background: none; font-size: 18px; }
+.stepper span { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.totrow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.totrow.big b { font-family: var(--font-display); font-size: 26px; }
+.rcpt { display: flex; flex-direction: column; gap: 10px; font-variant-numeric: tabular-nums; }
+.rcpt-h { display: flex; flex-direction: column; gap: 2px; }
+
+/* ---------- gráficos ---------- */
+.chart { width: 100%; max-height: 210px; display: block; }
+.chart line { stroke: var(--line); }
+.chart text { fill: var(--muted); font-size: 10px; font-family: var(--font-body); }
+.chart .bar { fill: var(--bar); }
+.chart .bar.hi { fill: var(--accent); }
+.chart .tick.hi, .chart .val { fill: var(--fg); font-weight: 600; }
+.hbar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+.hbar i { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
+
+/* ---------- janelas ---------- */
+dialog { border: 0; padding: 0; background: var(--surface); color: var(--fg); border-radius: var(--r-lg) var(--r-lg) 0 0; width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; margin: auto auto 0; overflow: hidden; box-shadow: 0 -8px 40px rgba(0,0,0,.25); }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgba(6, 14, 10, .55); }
+@media (min-width: 700px) { dialog { margin: auto; border-radius: var(--r-lg); } }
+#confirm { margin: auto; border-radius: var(--r-lg); max-width: 400px; width: calc(100% - 32px); }
+.sheet-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.sheet-h h2 { font-size: 18px; }
+.sheet-b { padding: 18px; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+
+#toasts { position: fixed; inset: auto 0 auto 0; margin: 0; border: 0; background: transparent; overflow: visible; height: auto; width: auto; color: inherit; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px); z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 16px; }
+@media (min-width: 900px) { #toasts { bottom: 24px; } }
+.toast { background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.25); animation: tin .2s ease; }
+.toast.bad { background: var(--bad); color: #fff; }
+.toast.out { opacity: 0; transition: opacity .25s; }
+@keyframes tin { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+
+/* ---------- cupom ---------- */
+.paperwrap { background: var(--surface-2); border-radius: var(--r); padding: 14px; display: flex; justify-content: center; overflow: auto; }
+.paper { background: #fff; color: #000; border-radius: 4px; padding: 14px 12px; font-family: "Courier New", Courier, monospace; font-size: 12px; line-height: 1.35; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.paper.p80 { width: 302px; max-width: 100%; }
+.paper.a4 { width: 100%; max-width: 520px; font-size: 13px; padding: 22px; }
+.paper .c { text-align: center; }
+.paper .b { font-weight: bold; overflow-wrap: anywhere; }
+.paper .rc-logo { display: block; margin: 0 auto 8px; width: 120px; max-width: 60%; height: auto; max-height: 90px; object-fit: contain; }
+.paper hr { border: 0; border-top: 1px dashed #000; margin: 8px 0; }
+.paper .ln { display: flex; justify-content: space-between; gap: 8px; }
+.paper .ln.b { font-weight: bold; }
+.paper .ln.ind { padding-left: 1.6em; }
+.rc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.logo-prev { background: var(--surface-2); border-radius: var(--r); padding: 14px; display: flex; justify-content: center; }
+.logo-prev img { max-height: 90px; max-width: 100%; object-fit: contain; border-radius: 6px; background: #fff; padding: 6px; }
+.brand img[data-custom] { width: auto; height: auto; max-height: 44px; max-width: 120px; background: #fff; padding: 2px; border-radius: 8px; object-fit: contain; }
+.brand-m[data-custom] { width: auto; height: auto; max-height: 32px; max-width: 90px; background: #fff; padding: 2px; border-radius: 6px; object-fit: contain; }
+
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body > *:not(#sheet) { display: none !important; }
+  #sheet { position: static !important; display: block !important; width: 100% !important; max-width: none !important; max-height: none !important; box-shadow: none !important; background: #fff !important; overflow: visible !important; border-radius: 0 !important; }
+  #sheet .sheet-h, #sheet .rc-actions, #sheet .sheet-b > label, #sheet .sheet-b > button { display: none !important; }
+  #sheet .sheet-b { padding: 0 !important; overflow: visible !important; }
+  .paperwrap { background: none !important; padding: 0 !important; display: block !important; }
+  .paper { box-shadow: none !important; border-radius: 0 !important; margin: 0 auto; }
+  .paper.p80 { width: 72mm; }
+  @page { margin: 3mm; }
+}
+
+/* personalização rápida */
+button.brand { background: none; border: 0; color: inherit; font: inherit; text-align: left; width: 100%; cursor: pointer; border-radius: 12px; padding: 6px 8px; }
+button.brand:hover { background: var(--primary-soft); }
+.brand-m { cursor: pointer; }
+.logo-prev.big { min-height: 120px; display: grid; place-items: center; margin-bottom: 12px; }
+.logo-prev.big img { max-height: 110px; max-width: 100%; object-fit: contain; }
+.hero-logo { display: block; max-height: 52px; max-width: 180px; object-fit: contain; background: #fff; padding: 5px 8px; border-radius: 10px; margin-bottom: 10px; }
+.brand-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand-cta h2 { margin: 0 0 4px; }
+.brand-cta p { margin: 0; }
+
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 4px 0 12px; }
+.sw { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line, #ccc); cursor: pointer; padding: 0; }
+.sw.on { box-shadow: 0 0 0 3px var(--primary); }
+.sw-pick { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.sw-pick input { width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.brand-msg { padding: 10px 12px; border-radius: 10px; background: var(--primary-soft); font-size: 14px; margin: 0 0 12px; }
+.brand-msg.bad { background: #fde8e8; color: #8a1c1c; }
+
+/* tela de entrada e bloqueio */
+#auth { position: fixed; inset: 0; z-index: 200; background: var(--bg); overflow: auto; display: grid; place-items: start center; padding: calc(24px + env(safe-area-inset-top, 0px)) 16px 24px; }
+#auth .ab { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+#auth .ah { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; margin: 8px 0 4px; }
+#auth .ah img { border-radius: 14px; }
+#auth .ah img[data-custom] { width: auto; height: auto; max-height: 80px; max-width: 200px; background: #fff; padding: 4px; }
+#auth .ah b { font-family: var(--font-display); font-size: 22px; }
+#auth .ah span { color: var(--muted); font-size: 13px; }
+#auth .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 12px; }
+#auth .seg button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; padding: 10px; border-radius: 9px; cursor: pointer; }
+#auth .seg button.on { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+#auth .full { grid-column: 1 / -1; }
+#auth form.form { display: grid; grid-template-columns: 1fr; gap: 12px; }
+#auth .btn { justify-content: center; text-decoration: none; }
+
+/* marca d'água e crédito */
+#wm { position: fixed; inset: 0; pointer-events: none; z-index: 9000; background-repeat: repeat; background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='170'><text x='170' y='85' text-anchor='middle' transform='rotate(-25 170 85)' font-family='sans-serif' font-size='13' font-weight='700' letter-spacing='1' fill='%23137a45' fill-opacity='.12'>NR SYSTEMS® · Naiane Ramos da Silva</text></svg>"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #wm { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='170'><text x='170' y='85' text-anchor='middle' transform='rotate(-25 170 85)' font-family='sans-serif' font-size='13' font-weight='700' letter-spacing='1' fill='%233dff7f' fill-opacity='.17'>NR SYSTEMS® · Naiane Ramos da Silva</text></svg>"); } }
+:root[data-theme="dark"] #wm { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='170'><text x='170' y='85' text-anchor='middle' transform='rotate(-25 170 85)' font-family='sans-serif' font-size='13' font-weight='700' letter-spacing='1' fill='%233dff7f' fill-opacity='.17'>NR SYSTEMS® · Naiane Ramos da Silva</text></svg>"); }
+.credit { margin-top: auto; padding: 14px 12px 4px; display: flex; flex-direction: column; gap: 1px; font-size: 12px; color: var(--muted); }
+.credit b { color: var(--primary); letter-spacing: 1px; font-size: 13px; }
+.credit small { font-size: 10px; opacity: .8; }
+#auth .credit { align-items: center; text-align: center; margin-top: 18px; }
+@media print { #wm { display: none !important; } }
+
+/* bloco da marca (igual ao do painel) */
+.brandcard { max-width: 1040px; margin: 26px auto 8px; padding: 18px 14px; text-align: center; background: #070b09; border: 2px solid #3dff7f; border-radius: 28px; }
+.brandcard .t { color: #3dff7f; font-size: 26px; font-weight: 700; letter-spacing: .5px; }
+.brandcard .n { color: #fff; font-weight: 700; font-size: 18px; margin: 10px 0; }
+.brandcard .r { color: #3dff7f; font-size: 15px; margin-bottom: 8px; }
+.brandcard .d { color: #aab2ae; font-size: 12px; margin-bottom: 8px; }
+.brandcard .c { color: #7d8682; font-size: 12px; }
+#auth .brandcard { margin: 18px 0 0; }
+@media print { .brandcard { display: none !important; } }
+
+</style>
+<script>try{var t=JSON.parse(localStorage.getItem('gc1:meta')||'{}').settings;if(t&&(t.theme==='dark'||t.theme==='light'))document.documentElement.setAttribute('data-theme',t.theme);}catch(e){}</script>
+</head>
+<body>
+
+<div id="wm"></div>
+<div class="app">
+  <aside class="side" aria-label="Menu principal">
+    <button class="brand" type="button" data-act="brand-open" title="Personalizar com a sua logo e o nome da loja"><img data-logo src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYzVhNDYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwZjMzMjkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNikiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHJlY3QgeD0iMTkwIiB5PSIzMTgiIHdpZHRoPSIxMzIiIGhlaWdodD0iMTA0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxyZWN0IHg9IjIwNCIgeT0iMjYyIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNiN2Q0YzciLz4KICAgIDxwYXRoIGQ9Ik0yMTggMjY2VjE5OEwyOTAgMTI4VjI2NloiIGZpbGw9IiNmMDhhYTgiIHN0cm9rZT0iI2YwOGFhOCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="" width="40" height="40"><div><b id="shop-name">Gestão Comercial</b><span id="shop-tag">Loja de cosméticos</span></div></button>
+    <nav class="nav" id="nav"></nav>
+    <div class="credit"><b>NR SYSTEMS®</b><span>Naiane Ramos da Silva</span><small>© 2026 · Todos os direitos reservados.</small></div>
+  </aside>
+  <div class="content">
+    <header class="topbar">
+      <img class="brand-m" data-logo data-act="brand-open" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYzVhNDYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwZjMzMjkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNikiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHJlY3QgeD0iMTkwIiB5PSIzMTgiIHdpZHRoPSIxMzIiIGhlaWdodD0iMTA0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxyZWN0IHg9IjIwNCIgeT0iMjYyIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNiN2Q0YzciLz4KICAgIDxwYXRoIGQ9Ik0yMTggMjY2VjE5OEwyOTAgMTI4VjI2NloiIGZpbGw9IiNmMDhhYTgiIHN0cm9rZT0iI2YwOGFhOCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Personalizar loja" width="32" height="32">
+      <h1 class="tt" id="page-title">Início</h1>
+      <span class="grow"></span>
+      <span class="muted datechip" id="today-chip"></span>
+      <button class="btn sm topcta" data-act="goto" data-to="vendas" type="button">Nova venda</button>
+    </header>
+    <main class="main"><div class="page" id="view"></div><div class="brandcard"><div class="t">NR SYSTEMS®</div><div class="n">Naiane Ramos da Silva</div><div class="r">ANALISTA DE SISTEMAS</div><div class="d">ANÁLISE E DESENVOLVIMENTO DE SISTEMAS</div><div class="c">© 2026 · Todos os direitos reservados.</div></div></main>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Atalhos"></nav>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-h"><h2 id="sheet-title"></h2><button class="iconbtn" data-act="close-sheet" aria-label="Fechar" type="button" id="sheet-x"></button></div>
+  <div class="sheet-b" id="sheet-body"></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <div class="sheet-b">
+    <h2 id="confirm-title"></h2>
+    <p class="muted" id="confirm-text"></p>
+    <div class="row end"><button class="btn ghost" id="confirm-cancel" type="button">Cancelar</button><button class="btn" id="confirm-ok" type="button">Confirmar</button></div>
+  </div>
+</dialog>
+<div id="toasts" role="status" aria-live="polite" popover="manual"></div>
+
+
+<script>window.__SINGLE=true;</script>
+<script>
+/* Configurações do aplicativo. Edite à vontade.
+   Cores: css/style.css (variáveis no topo).
+   Ícones do app: pasta icons/ (veja o README). */
+window.APP_CONFIG = {
+  name: 'Gestão Comercial',
+  categories: ['Maquiagem', 'Skincare', 'Perfumaria', 'Cabelos', 'Corpo e banho', 'Unhas', 'Acessórios'],
+  payments: ['Pix', 'Cartão de crédito', 'Cartão de débito', 'Dinheiro'],
+  expenseCategories: ['Compra de mercadoria', 'Aluguel', 'Embalagens', 'Marketing', 'Pessoal', 'Impostos', 'Outros'],
+  returnReasons: ['Tom errado', 'Defeito', 'Alergia ou reação', 'Vencido', 'Desistência', 'Outro'],
+  skinTypes: ['Não informado', 'Normal', 'Seca', 'Oleosa', 'Mista', 'Sensível'],
+  expiryWarnDays: 30,
+  tagline: 'Gestão para loja de cosméticos',
+  /* Banco de dados e acesso por chave (Supabase). Para desligar, apague o bloco "cloud". */
+  cloud: {
+    url: 'https://lzsndrziipfhihtvwhte.supabase.co',
+    key: 'sb_publishable_Z8K90cL9JkLYsf5dyP_VUQ_4eFd5c3p', /* chave pública (publishable), pode ficar no site */
+    siteName: 'Cosméticos',                 /* aparece na coluna "Site" do seu painel */
+    ownerEmail: 'naianeramos2013@gmail.com', /* seu e-mail de dona: nunca é bloqueado */
+    supportPhone: ''                         /* seu WhatsApp com DDD, ex.: 91988887777 (botão de suporte na tela de bloqueio) */
+  }
+};
+
+/* Ícones da interface (traço, grade 24x24). Para trocar um, edite o desenho abaixo. */
+(function () {
+  var P = {
+    home: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    bag: '<rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/>',
+    warehouse: '<path d="M3 9l9-6 9 6v11H3z"/><path d="M7 20v-7h10v7M7 16.5h10"/>',
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.5c2.5 0 4 1.5 4 4"/>',
+    truck: '<path d="M2 6h11v10H2zM13 9h4l4 3.5V16h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    wallet: '<path d="M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12"/><circle cx="16" cy="13.5" r="1.2"/>',
+    swap: '<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+    settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"/>',
+    edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+    upload: '<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    more: '<circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/>',
+    whatsapp: '<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9c0 3 3 6 6 6l1.2-1.4-2-1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1-2z"/>'
+  };
+  window.Icon = function (n, cls) {
+    return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[n] || '') + '</svg>';
+  };
+})();
+
+/* Funções de apoio: dinheiro, datas, texto seguro. */
+(function () {
+  'use strict';
+  var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  var U = {
+    $: function (id) { return document.getElementById(id); },
+    money: function (n) { return fmt.format(n || 0).replace(/\u00a0/g, ' '); },
+    short: function (n) { return 'R$ ' + (n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + ' mil' : Math.round(n)); },
+    esc: function (s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    },
+    pad: function (n) { return (n < 10 ? '0' : '') + n; },
+    dstr: function (d) { return d.getFullYear() + '-' + U.pad(d.getMonth() + 1) + '-' + U.pad(d.getDate()); },
+    today: function () { return U.dstr(new Date()); },
+    addDays: function (s, n) { var d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return U.dstr(d); },
+    daysTo: function (s) { return Math.round((new Date(s + 'T00:00:00') - new Date(U.today() + 'T00:00:00')) / 864e5); },
+    brDate: function (s) { return s ? s.split('-').reverse().join('/') : ''; },
+    stamp: function (at) { return new Date(at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); },
+    wd: function (s) { return new Date(s + 'T00:00:00').toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''); },
+    sum: function (list, f) { return list.reduce(function (a, x) { return a + (f(x) || 0); }, 0); },
+    cmp: function (a, b) { return String(a).localeCompare(String(b), 'pt-BR'); },
+    digits: function (s) { return String(s || '').replace(/\D/g, ''); }
+  };
+  window.U = U;
+})();
+
+/* Banco de dados local. Guarda tudo no aparelho (localStorage), sem servidor.
+   Para ligar a um banco online (ex.: Supabase) basta trocar este arquivo
+   mantendo as mesmas funções: list, get, add, set, update, remove. */
+(function () {
+  'use strict';
+  var PREFIX = 'gc1:';
+  var COLS = ['products', 'clients', 'suppliers', 'sales', 'expenses', 'moves', 'returns', 'meta'];
+  var mem = {}, cache = {}, subs = [], ok = true;
+
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function rd(c) {
+    if (cache[c]) return cache[c];
+    var o = {};
+    try {
+      var s = ok ? localStorage.getItem(PREFIX + c) : mem[c];
+      if (s) o = JSON.parse(s) || {};
+    } catch (e) { ok = false; try { o = mem[c] ? JSON.parse(mem[c]) : {}; } catch (e2) { o = {}; } }
+    cache[c] = o;
+    return o;
+  }
+  function emit(c) { subs.forEach(function (f) { try { f(c); } catch (e) { console.error(e); } }); }
+  function wr(c) {
+    var s = JSON.stringify(cache[c]);
+    try { if (ok) localStorage.setItem(PREFIX + c, s); else mem[c] = s; }
+    catch (e) { ok = false; mem[c] = s; }
+    emit(c);
+  }
+  function strip(d) { var o = Object.assign({}, d); delete o.id; return o; }
+
+  var DB = {
+    list: function (c) { var o = rd(c); return Object.keys(o).map(function (k) { return Object.assign({}, o[k], { id: k }); }); },
+    get: function (c, id) { var r = rd(c)[id]; return r ? Object.assign({}, r, { id: id }) : null; },
+    add: function (c, d) { var id = uid(); rd(c)[id] = strip(d); wr(c); return id; },
+    set: function (c, id, d) { rd(c)[id] = strip(d); wr(c); },
+    update: function (c, id, p) { var o = rd(c); if (!o[id]) return; Object.assign(o[id], strip(p)); wr(c); },
+    remove: function (c, id) { delete rd(c)[id]; wr(c); },
+    onChange: function (f) { subs.push(f); return function () { var i = subs.indexOf(f); if (i >= 0) subs.splice(i, 1); }; },
+    persistent: function () { return ok; },
+    settings: function () { return DB.get('meta', 'settings') || {}; },
+    saveSettings: function (p) { DB.set('meta', 'settings', Object.assign({}, DB.settings(), p)); },
+    exportAll: function () {
+      var data = {}; COLS.forEach(function (c) { data[c] = rd(c); });
+      return { app: 'gestao-comercial', version: 1, exportedAt: new Date().toISOString(), data: data };
+    },
+    importAll: function (obj) {
+      if (!obj || obj.app !== 'gestao-comercial' || !obj.data) throw new Error('Arquivo de backup inválido.');
+      COLS.forEach(function (c) {
+        var v = obj.data[c];
+        cache[c] = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+        wr(c);
+      });
+    },
+    clearAll: function () { COLS.forEach(function (c) { cache[c] = {}; wr(c); }); }
+  };
+
+  window.addEventListener('storage', function (e) {
+    if (e.key && e.key.indexOf(PREFIX) === 0) { var c = e.key.slice(PREFIX.length); delete cache[c]; emit(c); }
+  });
+  window.DB = DB;
+})();
+
+/* Componentes de interface: aviso (toast), janela inferior (sheet) e confirmação. */
+(function () {
+  'use strict';
+  var $ = U.$;
+  var UI = {};
+
+  UI.toast = function (msg, kind) {
+    var t = document.createElement('div');
+    t.className = 'toast ' + (kind || '');
+    t.textContent = msg;
+    var c = $('toasts'); c.appendChild(t);
+    try { if (c.showPopover && !c.matches(':popover-open')) c.showPopover(); } catch (e) {}
+    setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); if (!c.children.length) { try { c.hidePopover(); } catch (e) {} } }, 250); }, 2600);
+  };
+
+  UI.sheet = function (title, html) {
+    var d = $('sheet'), body = $('sheet-body');
+    $('sheet-title').textContent = title;
+    body.innerHTML = html;
+    if (!d.open) d.showModal();
+    body.scrollTop = 0;
+    return body;
+  };
+  UI.closeSheet = function () { var d = $('sheet'); if (d.open) d.close(); };
+
+  UI.confirm = function (o) {
+    o = o || {};
+    return new Promise(function (res) {
+      var d = $('confirm'), ok = $('confirm-ok');
+      $('confirm-title').textContent = o.title || 'Confirmar';
+      $('confirm-text').textContent = o.text || '';
+      ok.textContent = o.ok || 'Confirmar';
+      ok.className = 'btn' + (o.danger ? ' danger' : '');
+      function done(v) { d.oncancel = null; if (d.open) d.close(); res(v); }
+      ok.onclick = function () { done(true); };
+      $('confirm-cancel').onclick = function () { done(false); };
+      d.oncancel = function () { res(false); };
+      d.showModal();
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    $('sheet-x').innerHTML = Icon('close');
+    ['sheet', 'confirm'].forEach(function (id) {
+      var d = $(id);
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    });
+  });
+
+  window.UI = UI;
+})();
+
+/* Dados de exemplo (marcas e nomes fictícios) para conhecer o sistema. */
+(function () {
+  'use strict';
+  function lcg(seed) { var s = seed; return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
+  // nome, marca, categoria, variação, preço, custo, estoque, mínimo, lote, validade (dias a partir de hoje)
+  var P = [
+    ['Base líquida matte', 'Aurora', 'Maquiagem', 'Tom 30 · 30 ml', 69.9, 31, 18, 4, 'L2411', 420],
+    ['Base líquida matte', 'Aurora', 'Maquiagem', 'Tom 50 · 30 ml', 69.9, 31, 3, 4, 'L2411', 420],
+    ['Batom cremoso', 'Lume', 'Maquiagem', 'Rosé · 3,5 g', 39.9, 14, 26, 5, 'L2398', 540],
+    ['Máscara de cílios', 'Lume', 'Maquiagem', 'Preta · 8 ml', 44.9, 17, 12, 4, 'L2402', 25],
+    ['Sérum vitamina C', 'Vivi Skin', 'Skincare', '30 ml', 89.9, 38, 9, 3, 'L2377', 300],
+    ['Protetor solar FPS 50', 'Vivi Skin', 'Skincare', '60 g', 59.9, 24, 21, 5, 'L2381', 200],
+    ['Hidratante facial', 'Vivi Skin', 'Skincare', '50 g', 54.9, 21, 2, 4, 'L2360', -5],
+    ['Perfume floral', 'Essenza', 'Perfumaria', '100 ml', 179.9, 82, 7, 2, 'L2350', 900],
+    ['Body splash baunilha', 'Essenza', 'Perfumaria', '200 ml', 64.9, 26, 15, 4, 'L2390', 600],
+    ['Shampoo reparador', 'Fio de Seda', 'Cabelos', '300 ml', 38.9, 16, 22, 6, 'L2405', 500],
+    ['Máscara capilar', 'Fio de Seda', 'Cabelos', '250 g', 49.9, 20, 4, 4, 'L2399', 480],
+    ['Esmalte cremoso', 'Cor & Cia', 'Unhas', 'Vermelho · 9 ml', 9.9, 3.5, 40, 10, 'L2388', 700],
+    ['Sabonete líquido', 'Cor & Cia', 'Corpo e banho', '250 ml', 19.9, 8, 17, 5, 'L2395', 450],
+    ['Pincel de base', 'Cor & Cia', 'Acessórios', 'Unidade', 34.9, 12, 11, 3, '', null]
+  ];
+  var CLI = [
+    ['Camila Souza', '(91) 98811-2030', 'Mista', 'Base tom 30, gosta de perfumes florais.'],
+    ['Renata Lima', '(91) 98122-4455', 'Seca', 'Alergia a fragrância forte.'],
+    ['Juliana Alves', '(91) 99233-7788', 'Oleosa', ''],
+    ['Patrícia Gomes', '(91) 98844-1209', 'Normal', 'Cliente fiel, compra todo mês.'],
+    ['Fernanda Rocha', '(91) 98300-5521', 'Sensível', '']
+  ];
+
+  window.Demo = {
+    load: function () {
+      var rnd = lcg(7), t = U.today(), now = new Date();
+      var pids = [], prods = [];
+      P.forEach(function (r, i) {
+        var rec = { name: r[0], brand: r[1], category: r[2], variation: r[3], price: r[4], cost: r[5], stock: r[6], minStock: r[7], lot: r[8],
+          code: '7891000' + String(100000 + i * 37), expiry: r[9] == null ? '' : U.addDays(t, r[9]), createdAt: Date.now(), updatedAt: Date.now() };
+        pids.push(DB.add('products', rec)); prods.push(rec);
+      });
+      var cids = CLI.map(function (c, i) {
+        var bd = (now.getFullYear() - 28 - i) + '-' + U.pad(now.getMonth() + 1) + '-' + U.pad(Math.min(28, now.getDate() + 2 + i));
+        return DB.add('clients', { name: c[0], phone: c[1], skin: c[2], notes: c[3], birthday: i === 0 ? bd : '', createdAt: Date.now() });
+      });
+      var sup = [
+        ['Distribuidora Bella Norte', '(91) 3222-0000', 'Aurora, Lume', 'Entrega em 3 dias. Pedido mínimo R$ 500.'],
+        ['Representante Vivi Skin', 'vendas@exemplo.com', 'Vivi Skin', 'Pagamento em 30 dias.']
+      ];
+      var sids = sup.map(function (s) { return DB.add('suppliers', { name: s[0], contact: s[1], brands: s[2], notes: s[3], createdAt: Date.now() }); });
+
+      var num = 1;
+      for (var back = 9; back >= 0; back--) {
+        var day = U.addDays(t, -back), count = 1 + Math.floor(rnd() * 3) + (back === 0 ? 1 : 0);
+        for (var k = 0; k < count; k++) {
+          var lines = 1 + Math.floor(rnd() * 3), items = [], used = {};
+          for (var l = 0; l < lines; l++) {
+            var pi = Math.floor(rnd() * P.length);
+            if (used[pi]) continue; used[pi] = 1;
+            items.push({ pid: pids[pi], name: prods[pi].name + (prods[pi].variation ? ' · ' + prods[pi].variation : ''), price: prods[pi].price, cost: prods[pi].cost, qty: 1 + Math.floor(rnd() * 2) });
+          }
+          var sub = items.reduce(function (a, i) { return a + i.price * i.qty; }, 0);
+          var disc = rnd() < 0.2 ? 5 : 0;
+          var hh = 9 + Math.floor(rnd() * 9), mm = Math.floor(rnd() * 60);
+          var at = new Date(day + 'T' + U.pad(hh) + ':' + U.pad(mm) + ':00').getTime();
+          if (at > Date.now()) at = Date.now() - (k + 1) * 3600000;
+          var ci = rnd() < 0.6 ? Math.floor(rnd() * cids.length) : -1;
+          DB.add('sales', { num: num++, items: items, subtotal: Math.round(sub * 100) / 100, discount: disc, total: Math.round((sub - disc) * 100) / 100,
+            pay: APP_CONFIG.payments[Math.floor(rnd() * APP_CONFIG.payments.length)], clientId: ci >= 0 ? cids[ci] : '', clientName: ci >= 0 ? CLI[ci][0] : '', at: at, day: day });
+        }
+      }
+      [['Aluguel da loja', 'Aluguel', 1200, 6], ['Sacolas e embalagens', 'Embalagens', 180, 4], ['Anúncios no Instagram', 'Marketing', 120, 2]].forEach(function (e) {
+        DB.add('expenses', { desc: e[0], category: e[1], amount: e[2], date: U.addDays(t, -e[3]), createdAt: Date.now() });
+      });
+      DB.add('moves', { pid: pids[2], name: P[2][0], type: 'entrada', qty: 24, lot: 'L2398', expiry: '', supplierId: sids[0], supplierName: sup[0][0], cost: 336, at: Date.now() - 5 * 864e5, day: U.addDays(t, -5) });
+      DB.add('returns', { pid: pids[1], name: P[1][0], qty: 1, type: 'Troca', reason: 'Tom errado', dest: 'stock', refund: 0, clientId: cids[1], clientName: CLI[1][0], notes: '', at: Date.now() - 2 * 864e5, day: U.addDays(t, -2) });
+      DB.saveSettings({ nextSale: num, demo: true });
+    }
+  };
+})();
+
+/* Telas do sistema. Cada tela tem render() (estrutura) e update() (preenche listas e números). */
+(function () {
+  'use strict';
+  var $ = U.$, esc = U.esc, money = U.money, today = U.today, daysTo = U.daysTo, brDate = U.brDate, stamp = U.stamp, sum = U.sum, cmp = U.cmp;
+  var I = Icon, C = APP_CONFIG;
+  var A = window.Actions = {}, S = window.Submits = {}, N = window.Inputs = {}, FL = window.Files = {}, V = window.Views = {};
+  var F = window.Filters = { prodQ: '', prodCat: '', cliQ: '', supQ: '', pdvQ: '', pdvCat: '', estQ: '', repPer: 'month', finMonth: today().slice(0, 7),
+    cart: [], disc: 0, cash: 0, pay: C.payments[0], cli: '' };
+
+  /* ---------- apoio ---------- */
+  var col = function (n) { return DB.list(n); };
+  var find = function (l, id) { return l.filter(function (x) { return x.id === id; })[0]; };
+  var hay = function (p) { return [p.name, p.brand, p.category, p.variation, p.code].join(' ').toLowerCase(); };
+  var initials = function (n) { return String(n || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); };
+  var phead = function (desc, acts) { return '<div class="phead"><p class="muted">' + esc(desc) + '</p><div class="pacts">' + (acts || '') + '</div></div>'; };
+  var empty = function (t) { return '<div class="empty">' + t + '</div>'; };
+  var badge = function (t, k) { return '<span class="badge ' + (k || '') + '">' + esc(t) + '</span>'; };
+  var btn = function (label, act, extra, cls) { return '<button class="btn ' + (cls || '') + '" type="button" data-act="' + act + '" ' + (extra || '') + '>' + label + '</button>'; };
+  var opts = function (list, sel) {
+    return list.map(function (o) { var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('');
+  };
+  var kpis = function (l) {
+    return '<div class="kpis">' + l.map(function (k) { return '<div class="kpi"><span>' + esc(k[0]) + '</span><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>';
+  };
+  var formErr = function (form, t) { var m = form.querySelector('[data-msg]'); if (m) { m.textContent = t; m.hidden = !t; } };
+  var formFoot = function (label) { return '<p class="msg bad full" data-msg hidden></p><div class="full row"><button class="btn" type="submit">' + (label || 'Salvar') + '</button><button class="btn ghost" type="button" data-act="close-sheet">Cancelar</button></div>'; };
+  var cats = function () { var s = C.categories.slice(); col('products').forEach(function (p) { if (p.category && s.indexOf(p.category) < 0) s.push(p.category); }); return s; };
+  var prodOpts = function () { return col('products').sort(function (a, b) { return cmp(a.name, b.name); }).map(function (p) { return [p.id, p.name + (p.variation ? ' · ' + p.variation : '') + ' · estoque ' + p.stock]; }); };
+  var lastDays = function (n) { var t = today(); return Array.from({ length: n }, function (_, i) { return U.addDays(t, i - (n - 1)); }); };
+  var greeting = function () { var h = new Date().getHours(); return h < 12 ? 'Bom dia!' : h < 18 ? 'Boa tarde!' : 'Boa noite!'; };
+  var chips = function (list, current, key) {
+    return [''].concat(list).map(function (c) { return '<button type="button" class="chip' + (current === c ? ' on' : '') + '" data-act="cat" data-key="' + key + '" data-v="' + esc(c) + '">' + (c ? esc(c) : 'Todas') + '</button>'; }).join('');
+  };
+  var searchBox = function (key, ph) { return '<label class="searchbox">' + I('search') + '<input type="search" data-f="' + key + '" placeholder="' + esc(ph) + '" value="' + esc(F[key]) + '" autocomplete="off"></label>'; };
+  var iconBtns = function (editAct, delAct, id) {
+    return '<div class="acts"><button class="iconbtn" type="button" data-act="' + editAct + '" data-id="' + id + '" aria-label="Editar">' + I('edit') + '</button><button class="iconbtn bad" type="button" data-act="' + delAct + '" data-id="' + id + '" aria-label="Excluir">' + I('trash') + '</button></div>';
+  };
+
+  function barChart(items, label) {
+    var W = 360, H = 150, top = 22, base = 118, n = items.length, gap = n > 14 ? 3 : 10, bw = (W - gap * (n - 1)) / n;
+    var max = Math.max.apply(null, [1].concat(items.map(function (i) { return i.value; })));
+    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '"><line x1="0" x2="' + W + '" y1="' + top + '" y2="' + top + '" stroke-dasharray="3 4"/><line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '"/><text x="0" y="' + (top - 6) + '">' + esc(U.short(max)) + '</text>';
+    items.forEach(function (it, i) {
+      var h = it.value > 0 ? Math.max(3, it.value / max * (base - top)) : 2, x = i * (bw + gap), y = base - h;
+      s += '<rect class="bar' + (it.hi ? ' hi' : '') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(4, bw / 2).toFixed(1) + '"/>';
+      if (n <= 14 || i % 5 === 0 || i === n - 1) s += '<text class="tick' + (it.hi ? ' hi' : '') + '" x="' + (x + bw / 2).toFixed(1) + '" y="' + (base + 17) + '" text-anchor="middle">' + esc(it.label) + '</text>';
+      if (it.hi && it.value > 0) s += '<text class="val" x="' + (x + bw / 2).toFixed(1) + '" y="' + Math.max(12, y - 5).toFixed(1) + '" text-anchor="middle">' + esc(U.short(it.value)) + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function hbars(entries) {
+    if (!entries.length) return empty('Sem dados no período.');
+    var max = Math.max.apply(null, [1].concat(entries.map(function (e) { return e[1]; })));
+    return '<div class="list">' + entries.map(function (e) {
+      return '<div class="item"><div class="grow"><div class="totrow"><span>' + esc(e[0]) + '</span><b class="num">' + money(e[1]) + '</b></div><div class="hbar"><i style="width:' + Math.round(e[1] / max * 100) + '%"></i></div></div></div>';
+    }).join('') + '</div>';
+  }
+  var topN = function (o, n) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, n); };
+
+  /* ---------- ações gerais ---------- */
+  A.goto = function (el) { location.hash = el.dataset.to; };
+  A['close-sheet'] = function () { UI.closeSheet(); };
+  A.cat = function (el) { F[el.dataset.key] = el.dataset.v; App.update(); };
+  A.print = function () { window.print(); };
+  A.seed = function () { Demo.load(); UI.toast('Dados de exemplo carregados.'); };
+  A.more = function () {
+    var items = [['clientes', 'Clientes', 'users'], ['fornecedores', 'Fornecedores', 'truck'], ['financeiro', 'Financeiro', 'wallet'], ['trocas', 'Trocas e devoluções', 'swap'], ['relatorios', 'Relatórios', 'chart'], ['config', 'Configurações', 'settings']];
+    UI.sheet('Mais opções', '<div class="list">' + items.map(function (i) { return '<a class="item" href="#' + i[0] + '" data-act="close-sheet">' + I(i[2]) + '<span class="grow">' + i[1] + '</span></a>'; }).join('') + '</div>');
+  };
+
+  /* ================= INÍCIO ================= */
+  V.dashboard = {
+    render: function () {
+      return '<div id="d-onb"></div><section class="hero" id="d-hero"></section>' +
+        '<section class="card"><div class="card-h"><h2>Vendas dos últimos 7 dias</h2><span class="muted num" id="d-ct"></span></div><div id="d-chart"></div></section>' +
+        '<div class="grid-2"><section class="card"><h2>Atenção</h2><div class="list" id="d-att"></div></section>' +
+        '<section class="card"><div class="card-h"><h2>Últimas vendas</h2><a class="link" href="#vendas">Ver todas</a></div><div class="list" id="d-last"></div></section></div>' +
+        '<section class="card"><h2>Acesso rápido</h2><div class="quick">' +
+        [['Nova venda', 'vendas', 'bag'], ['Produtos', 'produtos', 'box'], ['Clientes', 'clientes', 'users'], ['Financeiro', 'financeiro', 'wallet'], ['Trocas', 'trocas', 'swap'], ['Relatórios', 'relatorios', 'chart']]
+          .map(function (q) { return '<button type="button" data-act="goto" data-to="' + q[1] + '">' + I(q[2]) + '<span>' + q[0] + '</span></button>'; }).join('') + '</div></section>';
+    },
+    update: function () {
+      var sales = col('sales'), exps = col('expenses'), prods = col('products'), cli = col('clients'), cfg = DB.settings();
+      var t = today(), y = U.addDays(t, -1), m = t.slice(0, 7);
+      var sT = sales.filter(function (s) { return s.day === t; }), sY = sales.filter(function (s) { return s.day === y; }), sM = sales.filter(function (s) { return (s.day || '').slice(0, 7) === m; });
+      var vT = sum(sT, function (s) { return s.total; }), vY = sum(sY, function (s) { return s.total; }), vM = sum(sM, function (s) { return s.total; });
+      var dM = sum(exps.filter(function (x) { return (x.date || '').slice(0, 7) === m; }), function (x) { return x.amount; });
+      var delta = vY > 0 ? (vT >= vY ? '+' : '−') + Math.abs(Math.round((vT - vY) / vY * 100)) + '% vs. ontem' : 'sem vendas ontem';
+      var dt = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+      $('d-hero').innerHTML = '<div class="hero-top"><div>' + (/^data:image\//.test(cfg.logo || '') ? '<img class="hero-logo" src="' + cfg.logo + '" alt="">' : '') + '<div class="eyebrow">' + esc(dt) + '</div><h1>' + greeting() + '</h1><p>' + esc(cfg.shopName || C.name) + '</p></div>' +
+        '<button class="btn light" type="button" data-act="goto" data-to="vendas">' + I('plus') + ' Nova venda</button></div>' +
+        kpis([['Vendas de hoje', money(vT), sT.length + (sT.length === 1 ? ' venda' : ' vendas') + ' · ' + delta], ['Vendas do mês', money(vM), sM.length + ' vendas'], ['Despesas do mês', money(dM), ''], ['Ticket médio', money(sM.length ? vM / sM.length : 0), 'no mês']]);
+      var noLogo = !/^data:image\//.test(cfg.logo || '');
+      $('d-onb').innerHTML = (noLogo ? '<section class="card brand-cta"><div class="grow"><h2>Deixe o sistema com a cara da sua loja</h2><p class="muted">Envie a sua logo e o sistema muda as cores para combinar com ela, e coloca logo e nome no menu e no cupom.</p></div>' + btn(I('upload') + ' Colocar minha logo', 'brand-open') + '</section>' : '') + (!prods.length && !sales.length ?
+        '<section class="card"><h2>Bem-vinda!</h2><p class="muted">Comece cadastrando seus produtos, ou carregue dados de exemplo para conhecer o sistema. Os exemplos podem ser apagados depois em Configurações.</p><div class="row">' +
+        btn(I('plus') + ' Cadastrar produto', 'goto', 'data-to="produtos"') + btn('Carregar dados de exemplo', 'seed', '', 'ghost') + '</div></section>' : '');
+      var ser = lastDays(7).map(function (d) { return { label: U.wd(d), value: sum(sales.filter(function (s) { return s.day === d; }), function (s) { return s.total; }), hi: d === t }; });
+      var tot = sum(ser, function (x) { return x.value; });
+      $('d-chart').innerHTML = tot > 0 ? barChart(ser, 'Vendas por dia, últimos 7 dias') : empty('As vendas dos últimos dias aparecem aqui.');
+      $('d-ct').textContent = tot > 0 ? money(tot) : '';
+
+      var low = prods.filter(function (p) { return p.stock <= p.minStock; }).sort(function (a, b) { return a.stock - b.stock; });
+      var exp = prods.filter(function (p) { return p.expiry && daysTo(p.expiry) <= C.expiryWarnDays; }).sort(function (a, b) { return a.expiry < b.expiry ? -1 : 1; });
+      var bd = cli.filter(function (c) { return c.birthday && c.birthday.slice(5, 7) === t.slice(5, 7); }).sort(function (a, b) { return a.birthday.slice(8) < b.birthday.slice(8) ? -1 : 1; });
+      var rows = [];
+      low.slice(0, 4).forEach(function (p) { rows.push('<a class="item" href="#estoque"><div class="grow"><b>' + esc(p.name) + '</b>' + (p.variation ? ' <span class="muted">· ' + esc(p.variation) + '</span>' : '') + '<div class="muted">Estoque baixo</div></div>' + badge(p.stock + ' un.', 'warn') + '</a>'); });
+      exp.slice(0, 4).forEach(function (p) { var d = daysTo(p.expiry); rows.push('<a class="item" href="#estoque"><div class="grow"><b>' + esc(p.name) + '</b><div class="muted">Validade ' + brDate(p.expiry) + '</div></div>' + badge(d < 0 ? 'Vencido' : d + ' dias', d < 0 ? 'bad' : 'warn') + '</a>'); });
+      bd.slice(0, 3).forEach(function (c) { rows.push('<a class="item" href="#clientes"><div class="grow"><b>' + esc(c.name) + '</b><div class="muted">Aniversário no dia ' + c.birthday.slice(8) + '</div></div>' + badge('Parabenizar') + '</a>'); });
+      $('d-att').innerHTML = rows.length ? rows.join('') : empty(prods.length ? 'Tudo em ordem: sem estoque baixo ou vencimentos próximos.' : 'Os alertas de estoque e validade aparecem aqui.');
+      var last = sales.sort(function (a, b) { return b.at - a.at; }).slice(0, 5);
+      $('d-last').innerHTML = last.length ? last.map(function (s) {
+        return '<div class="item"><div class="grow"><b>#' + (s.num || '—') + ' · ' + esc(s.clientName || 'Balcão') + '</b><div class="muted">' + stamp(s.at) + ' · ' + esc(s.pay) + '</div></div><b class="num">' + money(s.total) + '</b></div>';
+      }).join('') : empty('Nenhuma venda registrada ainda.');
+    }
+  };
+
+  /* ================= PRODUTOS ================= */
+  function prodRow(p) {
+    var low = p.stock <= p.minStock, d = p.expiry ? daysTo(p.expiry) : null;
+    var mg = p.cost > 0 && p.price > 0 ? Math.round((p.price - p.cost) / p.price * 100) : null;
+    return '<div class="item"><div class="grow"><b>' + esc(p.name) + '</b>' + (p.variation ? ' <span class="muted">· ' + esc(p.variation) + '</span>' : '') +
+      '<div class="muted">' + esc([p.brand, p.category, p.code ? 'Cód. ' + p.code : ''].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="badges">' + badge(money(p.price)) + (mg !== null ? badge(mg + '% de margem') : '') + badge('Estoque ' + p.stock, low ? 'warn' : 'ok') +
+      (d !== null ? badge(d < 0 ? 'Vencido' : 'Validade ' + brDate(p.expiry), d < 0 ? 'bad' : d <= C.expiryWarnDays ? 'warn' : '') : '') + '</div></div>' + iconBtns('prod-edit', 'prod-del', p.id) + '</div>';
+  }
+  V.produtos = {
+    render: function () {
+      return phead('Cadastro, preços, variações e validade.', btn(I('plus') + ' Novo produto', 'prod-new') + btn(I('upload') + ' Importar tabela', 'imp-open', '', 'ghost')) +
+        '<section class="card">' + searchBox('prodQ', 'Buscar por nome, marca ou código') + '<div class="chips" id="p-chips"></div><div class="list" id="p-list"></div></section>';
+    },
+    update: function () {
+      var prods = col('products'), q = F.prodQ.trim().toLowerCase();
+      var used = prods.map(function (p) { return p.category; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; }).sort(cmp);
+      $('p-chips').innerHTML = chips(used, F.prodCat, 'prodCat');
+      var list = prods.filter(function (p) { return (!F.prodCat || p.category === F.prodCat) && (!q || hay(p).indexOf(q) >= 0); }).sort(function (a, b) { return cmp(a.name, b.name); });
+      $('p-list').innerHTML = list.length ? list.map(prodRow).join('') : empty(prods.length ? 'Nenhum produto encontrado.' : 'Nenhum produto ainda. Toque em “Novo produto”.');
+    }
+  };
+  function productForm(id) {
+    var p = id ? DB.get('products', id) : null, cs = cats(), g = function (k, d) { return p && p[k] != null ? p[k] : d; };
+    UI.sheet(p ? 'Editar produto' : 'Novo produto',
+      '<form class="form" data-submit="prod"><input type="hidden" name="id" value="' + esc(id || '') + '">' +
+      '<label class="full">Nome<input name="name" value="' + esc(g('name', '')) + '" placeholder="Ex.: Base líquida matte" autocomplete="off"></label>' +
+      '<label>Marca<input name="brand" value="' + esc(g('brand', '')) + '" autocomplete="off"></label>' +
+      '<label>Categoria<select name="category" data-in="catSel">' + opts(cs.map(function (c) { return [c, c]; }).concat([['__new', '+ Nova categoria…']]), g('category', cs[0])) + '</select></label>' +
+      '<label class="full" id="newcat" hidden>Nome da nova categoria<input name="newCategory" autocomplete="off"></label>' +
+      '<label>Variação (tom, ml, fragrância)<input name="variation" value="' + esc(g('variation', '')) + '" placeholder="Ex.: Tom 30 · 30 ml" autocomplete="off"></label>' +
+      '<label>Código de barras<input name="code" value="' + esc(g('code', '')) + '" inputmode="numeric" autocomplete="off"></label>' +
+      '<label>Preço de venda (R$)<input name="price" type="number" step="0.01" min="0" inputmode="decimal" value="' + esc(g('price', '')) + '"></label>' +
+      '<label>Preço de custo (R$)<input name="cost" type="number" step="0.01" min="0" inputmode="decimal" value="' + esc(g('cost', '')) + '"></label>' +
+      '<label>Estoque<input name="stock" type="number" step="1" min="0" inputmode="numeric" value="' + esc(g('stock', 0)) + '"></label>' +
+      '<label>Estoque mínimo<input name="minStock" type="number" step="1" min="0" inputmode="numeric" value="' + esc(g('minStock', 3)) + '"></label>' +
+      '<label>Lote<input name="lot" value="' + esc(g('lot', '')) + '" autocomplete="off"></label>' +
+      '<label>Validade<input name="expiry" type="date" value="' + esc(g('expiry', '')) + '"></label>' + formFoot('Salvar produto') + '</form>');
+  }
+  A['prod-new'] = function () { productForm(); };
+  A['prod-edit'] = function (el) { productForm(el.dataset.id); };
+  A['prod-del'] = function (el) {
+    var p = DB.get('products', el.dataset.id); if (!p) return;
+    UI.confirm({ title: 'Excluir produto?', text: p.name + ' será removido do cadastro. As vendas já feitas continuam no histórico.', ok: 'Excluir', danger: true })
+      .then(function (ok) { if (ok) { DB.remove('products', p.id); UI.toast('Produto excluído.'); } });
+  };
+  N.catSel = function (el) { var w = $('newcat'); if (w) w.hidden = el.value !== '__new'; };
+  S.prod = function (form) {
+    var d = Object.fromEntries(new FormData(form)), name = (d.name || '').trim(), price = parseFloat(d.price);
+    var category = d.category === '__new' ? (d.newCategory || '').trim() : d.category;
+    if (!name) return formErr(form, 'Informe o nome do produto.');
+    if (!category) return formErr(form, 'Digite o nome da nova categoria.');
+    if (!(price >= 0)) return formErr(form, 'Informe o preço de venda.');
+    var rec = { name: name, brand: (d.brand || '').trim(), category: category, variation: (d.variation || '').trim(), code: (d.code || '').trim(), lot: (d.lot || '').trim(),
+      price: price, cost: parseFloat(d.cost) || 0, stock: Math.max(0, parseInt(d.stock, 10) || 0), minStock: Math.max(0, parseInt(d.minStock, 10) || 0), expiry: d.expiry || '', updatedAt: Date.now() };
+    if (d.id) DB.update('products', d.id, rec); else { rec.createdAt = Date.now(); DB.add('products', rec); }
+    UI.closeSheet(); UI.toast(d.id ? 'Produto atualizado.' : 'Produto cadastrado.');
+  };
+
+  /* ================= VENDAS ================= */
+  function cartCalc() {
+    var lines = F.cart.map(function (l) { var p = DB.get('products', l.pid); return p ? { pid: l.pid, qty: l.qty, p: p } : null; }).filter(Boolean);
+    F.cart = lines.map(function (l) { return { pid: l.pid, qty: l.qty }; });
+    var sub = sum(lines, function (l) { return l.p.price * l.qty; }), disc = Math.min(Math.max(F.disc || 0, 0), sub);
+    return { lines: lines, sub: sub, disc: disc, total: sub - disc };
+  }
+  function renderCart() {
+    var el = $('v-cart'); if (!el) return;
+    var c = cartCalc(), clients = col('clients').sort(function (a, b) { return cmp(a.name, b.name); });
+    el.innerHTML = '<div class="card-h"><h2>Carrinho</h2>' + (c.lines.length ? '<button class="btn ghost sm" type="button" data-act="pdv-clear">Limpar</button>' : '') + '</div>' +
+      (c.lines.length ? '<div class="list">' + c.lines.map(function (l) {
+        return '<div class="item"><div class="grow"><b>' + esc(l.p.name) + '</b><div class="muted">' + esc(l.p.variation || '') + ' ' + money(l.p.price) + '</div></div>' +
+          '<div class="stepper"><button type="button" data-act="pdv-qty" data-pid="' + l.pid + '" data-d="-1" aria-label="Diminuir">−</button><span>' + l.qty + '</span><button type="button" data-act="pdv-qty" data-pid="' + l.pid + '" data-d="1" aria-label="Aumentar">+</button></div>' +
+          '<b class="num">' + money(l.p.price * l.qty) + '</b></div>';
+      }).join('') + '</div>' : empty('Toque em um produto para adicionar.')) +
+      '<div class="form"><label>Cliente (opcional)<select data-in="cli"><option value="">Sem cadastro</option>' + opts(clients.map(function (x) { return [x.id, x.name]; }), F.cli) + '</select></label>' +
+      '<label>Pagamento<select data-in="pay">' + opts(C.payments, F.pay) + '</select></label>' +
+      '<label class="full">Desconto (R$)<input type="number" step="0.01" min="0" inputmode="decimal" data-in="disc" value="' + (F.disc || '') + '" placeholder="0,00"></label>' +
+      (F.pay === 'Dinheiro' ? '<label class="full">Valor recebido (R$)<input type="number" step="0.01" min="0" inputmode="decimal" data-in="cash" value="' + (F.cash || '') + '" placeholder="0,00"></label>' : '') + '</div>' +
+      '<div class="totrow"><span class="muted">Subtotal</span><span class="num" id="v-sub">' + money(c.sub) + '</span></div>' +
+      '<div class="totrow big"><span>Total</span><b class="num" id="v-total">' + money(c.total) + '</b></div>' +
+      (F.pay === 'Dinheiro' ? '<div class="totrow"><span class="muted">Troco</span><b class="num" id="v-change">' + money(Math.max(0, (F.cash || 0) - c.total)) + '</b></div>' : '') +
+      '<button class="btn" type="button" data-act="pdv-finish"' + (c.lines.length ? '' : ' disabled') + '>' + I('check') + ' Finalizar venda</button>';
+  }
+  function renderHist() {
+    var el = $('v-hist'); if (!el) return;
+    var list = col('sales').sort(function (a, b) { return b.at - a.at; }).slice(0, 25);
+    el.innerHTML = list.length ? list.map(function (s) {
+      return '<div class="item"><div class="grow"><b>#' + (s.num || '—') + ' · ' + stamp(s.at) + '</b><div class="muted">' + esc((s.items || []).map(function (i) { return i.qty + '× ' + i.name; }).join(', ')) + '</div>' +
+        '<div class="badges">' + badge(s.pay) + (s.clientName ? badge(s.clientName) : '') + (s.discount > 0 ? badge('Desconto ' + money(s.discount)) : '') + '</div></div><b class="num">' + money(s.total) + '</b>' +
+        '<div class="acts"><button class="iconbtn" type="button" data-act="sale-receipt" data-id="' + s.id + '" aria-label="Cupom">' + I('receipt') + '</button><button class="iconbtn bad" type="button" data-act="sale-cancel" data-id="' + s.id + '" aria-label="Cancelar venda">' + I('trash') + '</button></div></div>';
+    }).join('') : empty('Nenhuma venda registrada ainda.');
+  }
+  V.vendas = {
+    render: function () {
+      return phead('Escolha os produtos, confira o carrinho e finalize.') +
+        '<div class="pdv"><section class="card">' + '<label class="searchbox">' + I('search') + '<input type="search" id="v-q" data-f="pdvQ" data-enter="pdvEnter" placeholder="Buscar produto ou ler código de barras" value="' + esc(F.pdvQ) + '" autocomplete="off"></label>' +
+        '<div class="chips" id="v-chips"></div><div class="tiles" id="v-tiles"></div></section><aside class="card cart" id="v-cart"></aside></div>' +
+        '<section class="card"><h2>Histórico de vendas</h2><div class="list" id="v-hist"></div></section>';
+    },
+    update: function () {
+      var prods = col('products'), q = F.pdvQ.trim().toLowerCase();
+      var used = prods.map(function (p) { return p.category; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; }).sort(cmp);
+      $('v-chips').innerHTML = chips(used, F.pdvCat, 'pdvCat');
+      var list = prods.filter(function (p) { return (!F.pdvCat || p.category === F.pdvCat) && (!q || hay(p).indexOf(q) >= 0); }).sort(function (a, b) { return cmp(a.name, b.name); });
+      $('v-tiles').innerHTML = list.length ? list.map(function (p) {
+        return '<button class="tile" type="button" data-act="pdv-add" data-id="' + p.id + '"' + (p.stock < 1 ? ' disabled' : '') + '><b>' + esc(p.name) + '</b><span>' + esc(p.variation || p.brand || '') + '</span><span class="price">' + money(p.price) + '</span><span>' + (p.stock < 1 ? 'Sem estoque' : p.stock + ' em estoque') + '</span></button>';
+      }).join('') : '<div style="grid-column:1/-1">' + empty(prods.length ? 'Nenhum produto encontrado.' : 'Cadastre produtos para começar a vender.') + '</div>';
+      renderCart(); renderHist();
+    }
+  };
+  function addToCart(pid) {
+    var p = DB.get('products', pid); if (!p) return;
+    var line = F.cart.filter(function (l) { return l.pid === pid; })[0], have = line ? line.qty : 0;
+    if (have + 1 > p.stock) { UI.toast('Estoque insuficiente: restam ' + p.stock + ' un.', 'bad'); return; }
+    if (line) line.qty++; else F.cart.push({ pid: pid, qty: 1 });
+    renderCart();
+  }
+  A['pdv-add'] = function (el) { addToCart(el.dataset.id); };
+  A['pdv-clear'] = function () { F.cart = []; F.disc = 0; F.cash = 0; renderCart(); };
+  A['pdv-qty'] = function (el) {
+    var line = F.cart.filter(function (l) { return l.pid === el.dataset.pid; })[0]; if (!line) return;
+    var d = parseInt(el.dataset.d, 10), p = DB.get('products', line.pid);
+    if (d > 0 && p && line.qty + 1 > p.stock) { UI.toast('Estoque insuficiente: restam ' + p.stock + ' un.', 'bad'); return; }
+    line.qty += d; if (line.qty < 1) F.cart = F.cart.filter(function (l) { return l !== line; });
+    renderCart();
+  };
+  function refreshTotals() { var c = cartCalc(); if ($('v-sub')) { $('v-sub').textContent = money(c.sub); $('v-total').textContent = money(c.total); } if ($('v-change')) $('v-change').textContent = money(Math.max(0, (F.cash || 0) - c.total)); }
+  N.disc = function (el) { F.disc = parseFloat(el.value) || 0; refreshTotals(); };
+  N.pay = function (el) { F.pay = el.value; renderCart(); };
+  N.cash = function (el) { F.cash = parseFloat(el.value) || 0; refreshTotals(); };
+  N.cli = function (el) { F.cli = el.value; };
+  N.pdvEnter = function (el) {
+    var code = el.value.trim(); if (!code) return;
+    var p = col('products').filter(function (x) { return x.code && x.code === code; })[0];
+    if (p) { addToCart(p.id); el.value = ''; F.pdvQ = ''; App.update(); } else UI.toast('Código não encontrado.', 'bad');
+  };
+  A['sale-receipt'] = function (el) { var s = DB.get('sales', el.dataset.id); if (s) Receipt.show(s); };
+  A['pdv-finish'] = function () {
+    var c = cartCalc(); if (!c.lines.length) return;
+    for (var i = 0; i < c.lines.length; i++) { var p = DB.get('products', c.lines[i].pid); if (!p || p.stock < c.lines[i].qty) { UI.toast('Estoque insuficiente para ' + c.lines[i].p.name + '.', 'bad'); return; } }
+    var cashIn = F.pay === 'Dinheiro' ? F.cash || 0 : 0;
+    if (cashIn > 0 && cashIn < c.total) { UI.toast('O valor recebido é menor que o total.', 'bad'); return; }
+    var cli = DB.get('clients', F.cli), cfg = DB.settings(), num = cfg.nextSale || (col('sales').length + 1), t = Date.now();
+    var sale = { num: num, items: c.lines.map(function (l) { return { pid: l.pid, name: l.p.name + (l.p.variation ? ' · ' + l.p.variation : ''), price: l.p.price, cost: l.p.cost || 0, qty: l.qty }; }),
+      subtotal: Math.round(c.sub * 100) / 100, discount: Math.round(c.disc * 100) / 100, total: Math.round(c.total * 100) / 100, pay: F.pay,
+      clientId: cli ? cli.id : '', clientName: cli ? cli.name : '', at: t, day: today() };
+    if (cashIn > 0) { sale.cash = Math.round(cashIn * 100) / 100; sale.change = Math.round((cashIn - c.total) * 100) / 100; }
+    var id = DB.add('sales', sale);
+    c.lines.forEach(function (l) { var p = DB.get('products', l.pid); DB.update('products', l.pid, { stock: p.stock - l.qty, updatedAt: t }); });
+    DB.saveSettings({ nextSale: num + 1 });
+    F.cart = []; F.disc = 0; F.cash = 0; F.cli = '';
+    UI.toast('Venda registrada.'); Receipt.show(Object.assign({ id: id }, sale));
+  };
+  A['sale-cancel'] = function (el) {
+    var s = DB.get('sales', el.dataset.id); if (!s) return;
+    UI.confirm({ title: 'Cancelar venda?', text: 'A venda nº ' + (s.num || '—') + ' será removida e o estoque dos produtos será devolvido.', ok: 'Cancelar venda', danger: true }).then(function (ok) {
+      if (!ok) return;
+      (s.items || []).forEach(function (i) { var p = DB.get('products', i.pid); if (p) DB.update('products', p.id, { stock: p.stock + i.qty }); });
+      DB.remove('sales', s.id); UI.toast('Venda cancelada.');
+    });
+  };
+
+  /* ================= ESTOQUE ================= */
+  V.estoque = {
+    render: function () {
+      return phead('Entradas, saídas e saldo disponível.', btn(I('plus') + ' Entrada de mercadoria', 'est-in') + btn('Ajuste', 'est-adj', '', 'ghost')) +
+        '<section class="hero" id="e-sum"></section>' +
+        '<section class="card"><h2>Situação do estoque</h2>' + searchBox('estQ', 'Buscar produto') + '<div class="list" id="e-list"></div></section>' +
+        '<section class="card"><h2>Últimas movimentações</h2><div class="list" id="e-moves"></div></section>';
+    },
+    update: function () {
+      var prods = col('products'), q = F.estQ.trim().toLowerCase();
+      var units = sum(prods, function (p) { return p.stock; }), val = sum(prods, function (p) { return p.stock * p.price; }), cost = sum(prods, function (p) { return p.stock * p.cost; });
+      var low = prods.filter(function (p) { return p.stock <= p.minStock; }).length, exp = prods.filter(function (p) { return p.expiry && daysTo(p.expiry) <= C.expiryWarnDays; }).length;
+      $('e-sum').innerHTML = kpis([['Unidades em estoque', String(units), prods.length + ' produtos'], ['Valor a preço de venda', money(val), ''], ['Valor a preço de custo', money(cost), ''], ['Atenção', low + ' baixo · ' + exp + ' vencendo', '']]);
+      function risk(p) { var d = p.expiry ? daysTo(p.expiry) : 9999; return d < 0 ? 0 : p.stock <= p.minStock ? 1 : d <= C.expiryWarnDays ? 2 : 3; }
+      var list = prods.filter(function (p) { return !q || hay(p).indexOf(q) >= 0; }).sort(function (a, b) { return risk(a) - risk(b) || cmp(a.name, b.name); });
+      $('e-list').innerHTML = list.length ? list.map(function (p) {
+        var d = p.expiry ? daysTo(p.expiry) : null, lw = p.stock <= p.minStock;
+        return '<div class="item"><div class="grow"><b>' + esc(p.name) + '</b>' + (p.variation ? ' <span class="muted">· ' + esc(p.variation) + '</span>' : '') + '<div class="muted">' + esc([p.brand, p.lot ? 'Lote ' + p.lot : ''].filter(Boolean).join(' · ')) + '</div>' +
+          '<div class="badges">' + badge(p.stock + ' un. (mín. ' + p.minStock + ')', lw ? 'warn' : 'ok') + (d !== null ? badge(d < 0 ? 'Vencido' : brDate(p.expiry), d < 0 ? 'bad' : d <= C.expiryWarnDays ? 'warn' : '') : '') + '</div></div>' +
+          '<button class="btn ghost sm" type="button" data-act="est-in" data-id="' + p.id + '">Entrada</button></div>';
+      }).join('') : empty(prods.length ? 'Nenhum produto encontrado.' : 'Cadastre produtos para acompanhar o estoque.');
+      var mv = col('moves').sort(function (a, b) { return b.at - a.at; }).slice(0, 20);
+      $('e-moves').innerHTML = mv.length ? mv.map(function (m) {
+        return '<div class="item"><div class="grow"><b>' + esc(m.name) + '</b><div class="muted">' + stamp(m.at) + (m.type === 'entrada' ? (m.supplierName ? ' · ' + esc(m.supplierName) : '') + (m.lot ? ' · Lote ' + esc(m.lot) : '') : ' · ' + esc(m.reason || '')) + '</div></div>' +
+          badge((m.type === 'entrada' ? 'Entrada ' : 'Ajuste ') + (m.qty > 0 ? '+' : '') + m.qty, m.type === 'entrada' ? 'ok' : 'warn') + '</div>';
+      }).join('') : empty('Nenhuma movimentação registrada.');
+    }
+  };
+  A['est-in'] = function (el) {
+    var sel = el && el.dataset ? el.dataset.id : '';
+    UI.sheet('Entrada de mercadoria',
+      '<form class="form" data-submit="entry"><label class="full">Produto<select name="pid"><option value="">Escolha um produto</option>' + opts(prodOpts(), sel) + '</select></label>' +
+      '<label>Quantidade<input name="qty" type="number" min="1" step="1" inputmode="numeric"></label><label>Lote<input name="lot" autocomplete="off"></label>' +
+      '<label>Validade do lote<input name="expiry" type="date"></label>' +
+      '<label>Fornecedor<select name="supplierId"><option value="">Sem fornecedor</option>' + opts(col('suppliers').map(function (s) { return [s.id, s.name]; })) + '</select></label>' +
+      '<label class="full">Custo total da compra (R$)<input name="cost" type="number" step="0.01" min="0" inputmode="decimal"></label>' +
+      '<label class="chk full"><input name="fin" type="checkbox" checked> Lançar a compra como despesa no Financeiro</label>' + formFoot('Registrar entrada') + '</form>');
+  };
+  S.entry = function (form) {
+    var d = Object.fromEntries(new FormData(form)), p = DB.get('products', d.pid), q = parseInt(d.qty, 10);
+    if (!p) return formErr(form, 'Escolha o produto.');
+    if (!(q >= 1)) return formErr(form, 'Informe a quantidade.');
+    var sup = DB.get('suppliers', d.supplierId), cost = parseFloat(d.cost) || 0, lot = (d.lot || '').trim(), exp = d.expiry || '';
+    var upd = { stock: p.stock + q, updatedAt: Date.now() }; if (lot) upd.lot = lot; if (exp) upd.expiry = exp;
+    DB.update('products', p.id, upd);
+    DB.add('moves', { pid: p.id, name: p.name, type: 'entrada', qty: q, lot: lot, expiry: exp, supplierId: sup ? sup.id : '', supplierName: sup ? sup.name : '', cost: cost, at: Date.now(), day: today() });
+    if (cost > 0 && d.fin) DB.add('expenses', { desc: 'Compra: ' + p.name + (sup ? ' (' + sup.name + ')' : ''), category: 'Compra de mercadoria', amount: cost, date: today(), createdAt: Date.now() });
+    UI.closeSheet(); UI.toast('Entrada registrada.');
+  };
+  A['est-adj'] = function () {
+    UI.sheet('Ajuste de estoque',
+      '<form class="form" data-submit="adjust"><label class="full">Produto<select name="pid"><option value="">Escolha um produto</option>' + opts(prodOpts()) + '</select></label>' +
+      '<label>Quantidade contada<input name="qty" type="number" min="0" step="1" inputmode="numeric"></label>' +
+      '<label>Motivo<select name="reason">' + opts(['Contagem de inventário', 'Perda', 'Avaria', 'Amostra ou brinde']) + '</select></label>' + formFoot('Ajustar estoque') + '</form>');
+  };
+  S.adjust = function (form) {
+    var d = Object.fromEntries(new FormData(form)), p = DB.get('products', d.pid), q = parseInt(d.qty, 10);
+    if (!p) return formErr(form, 'Escolha o produto.');
+    if (!(q >= 0)) return formErr(form, 'Informe a quantidade contada.');
+    DB.update('products', p.id, { stock: q, updatedAt: Date.now() });
+    DB.add('moves', { pid: p.id, name: p.name, type: 'ajuste', qty: q - p.stock, reason: d.reason, at: Date.now(), day: today() });
+    UI.closeSheet(); UI.toast('Estoque ajustado.');
+  };
+
+  /* ================= CLIENTES ================= */
+  function clientForm(id) {
+    var c = id ? DB.get('clients', id) : null, g = function (k, d) { return c && c[k] != null ? c[k] : d; };
+    UI.sheet(c ? 'Editar cliente' : 'Nova cliente',
+      '<form class="form" data-submit="cli"><input type="hidden" name="id" value="' + esc(id || '') + '">' +
+      '<label class="full">Nome<input name="name" value="' + esc(g('name', '')) + '" autocomplete="off"></label>' +
+      '<label>WhatsApp<input name="phone" type="tel" inputmode="tel" value="' + esc(g('phone', '')) + '" autocomplete="off"></label>' +
+      '<label>Aniversário<input name="birthday" type="date" value="' + esc(g('birthday', '')) + '"></label>' +
+      '<label class="full">Tipo de pele<select name="skin">' + opts(C.skinTypes, g('skin', C.skinTypes[0])) + '</select></label>' +
+      '<label class="full">Preferências e observações<textarea name="notes" placeholder="Tom de base, perfumes favoritos, alergias">' + esc(g('notes', '')) + '</textarea></label>' + formFoot('Salvar cliente') + '</form>');
+  }
+  V.clientes = {
+    render: function () { return phead('Cadastro, preferências e histórico de compras.', btn(I('plus') + ' Nova cliente', 'cli-new')) + '<section class="card">' + searchBox('cliQ', 'Buscar cliente') + '<div class="list" id="c-list"></div></section>'; },
+    update: function () {
+      var q = F.cliQ.trim().toLowerCase(), sales = col('sales'), all = col('clients');
+      var list = all.filter(function (c) { return !q || (c.name + ' ' + (c.phone || '')).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) { return cmp(a.name, b.name); });
+      $('c-list').innerHTML = list.length ? list.map(function (c) {
+        var mine = sales.filter(function (s) { return s.clientId === c.id; }), spent = sum(mine, function (s) { return s.total; });
+        return '<div class="item"><div class="avatar">' + esc(initials(c.name)) + '</div><div class="grow"><b>' + esc(c.name) + '</b><div class="muted">' + esc([c.phone, c.skin && c.skin !== C.skinTypes[0] ? 'Pele ' + c.skin.toLowerCase() : '', c.birthday ? 'Aniv. ' + brDate(c.birthday).slice(0, 5) : ''].filter(Boolean).join(' · ')) + '</div>' +
+          '<div class="badges">' + badge(mine.length + (mine.length === 1 ? ' compra' : ' compras')) + badge(money(spent)) + '</div></div><button class="btn ghost sm" type="button" data-act="cli-open" data-id="' + c.id + '">Abrir</button></div>';
+      }).join('') : empty(all.length ? 'Nenhuma cliente encontrada.' : 'Nenhuma cliente ainda. Toque em “Nova cliente”.');
+    }
+  };
+  A['cli-new'] = function () { clientForm(); };
+  A['cli-edit'] = function (el) { clientForm(el.dataset.id); };
+  A['cli-open'] = function (el) {
+    var c = DB.get('clients', el.dataset.id); if (!c) return;
+    var mine = col('sales').filter(function (s) { return s.clientId === c.id; }).sort(function (a, b) { return b.at - a.at; });
+    var digits = U.digits(c.phone), wa = digits ? 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits) : '';
+    UI.sheet(c.name,
+      '<div class="badges" style="margin:0">' + (c.phone ? badge(c.phone) : '') + (c.skin && c.skin !== C.skinTypes[0] ? badge('Pele ' + c.skin.toLowerCase()) : '') + (c.birthday ? badge('Aniv. ' + brDate(c.birthday).slice(0, 5)) : '') + '</div>' +
+      (c.notes ? '<p>' + esc(c.notes) + '</p>' : '') +
+      '<div class="totrow"><span class="muted">Total em compras</span><b class="num">' + money(sum(mine, function (s) { return s.total; })) + '</b></div>' +
+      '<h3 style="font-size:15px">Últimas compras</h3>' +
+      (mine.length ? '<div class="list">' + mine.slice(0, 8).map(function (s) { return '<div class="item"><div class="grow"><b>#' + (s.num || '—') + ' · ' + stamp(s.at) + '</b><div class="muted">' + esc((s.items || []).map(function (i) { return i.qty + '× ' + i.name; }).join(', ')) + '</div></div><b class="num">' + money(s.total) + '</b></div>'; }).join('') + '</div>' : empty('Sem compras registradas.')) +
+      '<div class="row">' + (wa ? '<a class="btn" target="_blank" rel="noopener" href="' + wa + '">' + I('whatsapp') + ' WhatsApp</a>' : '') + btn('Editar', 'cli-edit', 'data-id="' + c.id + '"', 'ghost') + btn('Excluir', 'cli-del', 'data-id="' + c.id + '"', 'ghost') + '</div>');
+  };
+  A['cli-del'] = function (el) {
+    var c = DB.get('clients', el.dataset.id); if (!c) return;
+    UI.closeSheet();
+    UI.confirm({ title: 'Excluir cliente?', text: c.name + ' será removida. O histórico de vendas continua.', ok: 'Excluir', danger: true }).then(function (ok) { if (ok) { DB.remove('clients', c.id); UI.toast('Cliente excluída.'); } });
+  };
+  S.cli = function (form) {
+    var d = Object.fromEntries(new FormData(form)), name = (d.name || '').trim();
+    if (!name) return formErr(form, 'Informe o nome da cliente.');
+    var rec = { name: name, phone: (d.phone || '').trim(), birthday: d.birthday || '', skin: d.skin, notes: (d.notes || '').trim() };
+    if (d.id) DB.update('clients', d.id, rec); else { rec.createdAt = Date.now(); DB.add('clients', rec); }
+    UI.closeSheet(); UI.toast('Cliente salva.');
+  };
+
+  /* ================= FORNECEDORES ================= */
+  function supplierForm(id) {
+    var s = id ? DB.get('suppliers', id) : null, g = function (k) { return s && s[k] != null ? s[k] : ''; };
+    UI.sheet(s ? 'Editar fornecedor' : 'Novo fornecedor',
+      '<form class="form" data-submit="sup"><input type="hidden" name="id" value="' + esc(id || '') + '">' +
+      '<label class="full">Nome<input name="name" value="' + esc(g('name')) + '" placeholder="Distribuidora ou representante" autocomplete="off"></label>' +
+      '<label>Contato (WhatsApp ou e-mail)<input name="contact" value="' + esc(g('contact')) + '" autocomplete="off"></label>' +
+      '<label>Marcas atendidas<input name="brands" value="' + esc(g('brands')) + '" autocomplete="off"></label>' +
+      '<label class="full">Observações<input name="notes" value="' + esc(g('notes')) + '" placeholder="Prazo de entrega, pedido mínimo, condições" autocomplete="off"></label>' + formFoot('Salvar fornecedor') + '</form>');
+  }
+  V.fornecedores = {
+    render: function () { return phead('Distribuidoras, representantes e histórico de compras.', btn(I('plus') + ' Novo fornecedor', 'sup-new')) + '<section class="card">' + searchBox('supQ', 'Buscar fornecedor') + '<div class="list" id="u-list"></div></section>'; },
+    update: function () {
+      var q = F.supQ.trim().toLowerCase(), moves = col('moves'), all = col('suppliers');
+      var list = all.filter(function (s) { return !q || (s.name + ' ' + (s.brands || '')).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) { return cmp(a.name, b.name); });
+      $('u-list').innerHTML = list.length ? list.map(function (s) {
+        var buys = moves.filter(function (m) { return m.supplierId === s.id; });
+        return '<div class="item"><div class="avatar">' + I('truck') + '</div><div class="grow"><b>' + esc(s.name) + '</b><div class="muted">' + esc([s.contact, s.brands].filter(Boolean).join(' · ')) + '</div>' + (s.notes ? '<div>' + esc(s.notes) + '</div>' : '') +
+          '<div class="badges">' + badge(buys.length + ' entradas') + badge('Compras: ' + money(sum(buys, function (m) { return m.cost; }))) + '</div></div>' + iconBtns('sup-edit', 'sup-del', s.id) + '</div>';
+      }).join('') : empty(all.length ? 'Nenhum fornecedor encontrado.' : 'Nenhum fornecedor ainda. Toque em “Novo fornecedor”.');
+    }
+  };
+  A['sup-new'] = function () { supplierForm(); };
+  A['sup-edit'] = function (el) { supplierForm(el.dataset.id); };
+  A['sup-del'] = function (el) {
+    var s = DB.get('suppliers', el.dataset.id); if (!s) return;
+    UI.confirm({ title: 'Excluir fornecedor?', text: s.name + ' será removido do cadastro.', ok: 'Excluir', danger: true }).then(function (ok) { if (ok) { DB.remove('suppliers', s.id); UI.toast('Fornecedor excluído.'); } });
+  };
+  S.sup = function (form) {
+    var d = Object.fromEntries(new FormData(form)), name = (d.name || '').trim();
+    if (!name) return formErr(form, 'Informe o nome do fornecedor.');
+    var rec = { name: name, contact: (d.contact || '').trim(), brands: (d.brands || '').trim(), notes: (d.notes || '').trim() };
+    if (d.id) DB.update('suppliers', d.id, rec); else { rec.createdAt = Date.now(); DB.add('suppliers', rec); }
+    UI.closeSheet(); UI.toast('Fornecedor salvo.');
+  };
+
+  /* ================= FINANCEIRO ================= */
+  V.financeiro = {
+    render: function () {
+      return phead('Entradas, despesas e saldo do mês.', btn(I('plus') + ' Lançar despesa', 'exp-new')) +
+        '<section class="card"><label>Mês<input type="month" data-f="finMonth" value="' + esc(F.finMonth) + '"></label></section>' +
+        '<section class="hero" id="f-sum"></section><section class="card"><h2>Movimentações</h2><div class="list" id="f-list"></div></section>';
+    },
+    update: function () {
+      var m = F.finMonth || today().slice(0, 7);
+      var sales = col('sales').filter(function (s) { return (s.day || '').slice(0, 7) === m; });
+      var rets = col('returns').filter(function (r) { return (r.day || '').slice(0, 7) === m && r.refund > 0; });
+      var exps = col('expenses').filter(function (x) { return (x.date || '').slice(0, 7) === m; });
+      var ent = sum(sales, function (s) { return s.total; }), dev = sum(rets, function (r) { return r.refund; }), des = sum(exps, function (x) { return x.amount; });
+      $('f-sum').innerHTML = kpis([['Entradas (vendas)', money(ent), sales.length + ' vendas'], ['Devoluções', money(dev), ''], ['Despesas', money(des), exps.length + ' lançamentos'], ['Saldo do mês', money(ent - dev - des), '']]);
+      var mv = [].concat(
+        sales.map(function (s) { return { t: s.at, kind: 'in', title: 'Venda #' + (s.num || '—'), sub: stamp(s.at) + ' · ' + s.pay + (s.clientName ? ' · ' + s.clientName : ''), amt: s.total }; }),
+        rets.map(function (r) { return { t: r.at, kind: 'out', title: 'Devolução: ' + r.name, sub: stamp(r.at) + ' · ' + r.reason, amt: r.refund }; }),
+        exps.map(function (x) { return { t: new Date(x.date + 'T12:00:00').getTime(), kind: 'out', title: x.desc, sub: (x.category || 'Despesa') + ' · ' + brDate(x.date), amt: x.amount, id: x.id }; })
+      ).sort(function (a, b) { return b.t - a.t; }).slice(0, 120);
+      $('f-list').innerHTML = mv.length ? mv.map(function (r) {
+        return '<div class="item"><div class="grow"><b>' + esc(r.title) + '</b><div class="muted">' + esc(r.sub) + '</div></div><b class="num ' + (r.kind === 'in' ? 'pos' : 'neg') + '">' + (r.kind === 'in' ? '+ ' : '− ') + money(r.amt) + '</b>' +
+          (r.id ? '<button class="iconbtn bad" type="button" data-act="exp-del" data-id="' + r.id + '" aria-label="Excluir">' + I('trash') + '</button>' : '') + '</div>';
+      }).join('') : empty('Sem movimentações neste mês.');
+    }
+  };
+  A['exp-new'] = function () {
+    UI.sheet('Lançar despesa',
+      '<form class="form" data-submit="exp"><label class="full">Descrição<input name="desc" placeholder="Ex.: Aluguel, embalagens, frete" autocomplete="off"></label>' +
+      '<label>Categoria<select name="category">' + opts(C.expenseCategories) + '</select></label>' +
+      '<label>Valor (R$)<input name="amount" type="number" step="0.01" min="0" inputmode="decimal"></label>' +
+      '<label class="full">Data<input name="date" type="date" value="' + today() + '"></label>' + formFoot('Salvar despesa') + '</form>');
+  };
+  A['exp-del'] = function (el) {
+    UI.confirm({ title: 'Excluir despesa?', text: 'O lançamento será removido do financeiro.', ok: 'Excluir', danger: true }).then(function (ok) { if (ok) { DB.remove('expenses', el.dataset.id); UI.toast('Despesa excluída.'); } });
+  };
+  S.exp = function (form) {
+    var d = Object.fromEntries(new FormData(form)), desc = (d.desc || '').trim(), amt = parseFloat(d.amount);
+    if (!desc) return formErr(form, 'Informe a descrição.');
+    if (!(amt > 0)) return formErr(form, 'Informe o valor.');
+    DB.add('expenses', { desc: desc, category: d.category, amount: amt, date: d.date || today(), createdAt: Date.now() });
+    UI.closeSheet(); UI.toast('Despesa salva.');
+  };
+
+  /* ================= TROCAS ================= */
+  V.trocas = {
+    render: function () { return phead('Controle de produtos devolvidos e trocados.', btn(I('plus') + ' Registrar', 'ret-new')) + '<section class="hero" id="t-sum"></section><section class="card"><h2>Histórico</h2><div class="list" id="t-list"></div></section>'; },
+    update: function () {
+      var m = today().slice(0, 7), all = col('returns'), mo = all.filter(function (r) { return (r.day || '').slice(0, 7) === m; });
+      $('t-sum').innerHTML = kpis([['Registros no mês', String(mo.length), ''], ['Valor devolvido', money(sum(mo, function (r) { return r.refund; })), ''], ['Descartados (un.)', String(sum(mo.filter(function (r) { return r.dest === 'discard'; }), function (r) { return r.qty; })), '']]);
+      var list = all.sort(function (a, b) { return b.at - a.at; }).slice(0, 30);
+      $('t-list').innerHTML = list.length ? list.map(function (r) {
+        return '<div class="item"><div class="grow"><b>' + esc(r.name) + '</b> <span class="muted">× ' + r.qty + '</span><div class="muted">' + stamp(r.at) + (r.clientName ? ' · ' + esc(r.clientName) : '') + (r.notes ? ' · ' + esc(r.notes) : '') + '</div>' +
+          '<div class="badges">' + badge(r.type) + badge(r.reason, 'warn') + badge(r.dest === 'stock' ? 'Voltou ao estoque' : 'Descarte', r.dest === 'stock' ? 'ok' : 'bad') + '</div></div>' + (r.refund > 0 ? '<b class="num">' + money(r.refund) + '</b>' : '') + '</div>';
+      }).join('') : empty('Nenhuma troca ou devolução registrada.');
+    }
+  };
+  A['ret-new'] = function () {
+    UI.sheet('Troca ou devolução',
+      '<form class="form" data-submit="ret"><label class="full">Produto<select name="pid"><option value="">Escolha um produto</option>' + opts(prodOpts()) + '</select></label>' +
+      '<label>Quantidade<input name="qty" type="number" min="1" step="1" value="1" inputmode="numeric"></label><label>Tipo<select name="type">' + opts(['Troca', 'Devolução']) + '</select></label>' +
+      '<label>Motivo<select name="reason">' + opts(C.returnReasons) + '</select></label>' +
+      '<label>Destino do produto<select name="dest"><option value="stock">Volta ao estoque</option><option value="discard">Descarte</option></select></label>' +
+      '<label>Valor devolvido (R$)<input name="refund" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0 se for troca"></label>' +
+      '<label>Cliente (opcional)<select name="clientId"><option value="">Sem cadastro</option>' + opts(col('clients').map(function (c) { return [c.id, c.name]; })) + '</select></label>' +
+      '<label class="full">Observações<input name="notes" autocomplete="off"></label>' + formFoot('Registrar') + '</form>');
+  };
+  S.ret = function (form) {
+    var d = Object.fromEntries(new FormData(form)), p = DB.get('products', d.pid), q = parseInt(d.qty, 10);
+    if (!p) return formErr(form, 'Escolha o produto.');
+    if (!(q >= 1)) return formErr(form, 'Informe a quantidade.');
+    var cli = DB.get('clients', d.clientId);
+    DB.add('returns', { pid: p.id, name: p.name, qty: q, type: d.type, reason: d.reason, dest: d.dest, refund: parseFloat(d.refund) || 0, clientId: cli ? cli.id : '', clientName: cli ? cli.name : '', notes: (d.notes || '').trim(), at: Date.now(), day: today() });
+    if (d.dest === 'stock') DB.update('products', p.id, { stock: p.stock + q, updatedAt: Date.now() });
+    UI.closeSheet(); UI.toast('Registrado.');
+  };
+
+  /* ================= RELATÓRIOS ================= */
+  V.relatorios = {
+    render: function () {
+      return phead('Desempenho e resultados da loja.') +
+        '<section class="card"><label>Período<select data-in="repPer">' + opts([['month', 'Mês atual'], ['today', 'Hoje'], ['7', 'Últimos 7 dias'], ['all', 'Tudo']], F.repPer) + '</select></label></section>' +
+        '<section class="hero" id="r-sum"></section><section class="card" id="r-chartc"><h2>Vendas por dia</h2><div id="r-chart"></div></section>' +
+        '<div class="grid-2"><section class="card"><h2>Mais vendidos</h2><div id="r-top"></div></section><section class="card"><h2>Formas de pagamento</h2><div id="r-pay"></div></section>' +
+        '<section class="card"><h2>Por categoria</h2><div id="r-cat"></div></section><section class="card"><h2>Por marca</h2><div id="r-brand"></div></section></div>' +
+        '<section class="card"><h2>Produtos parados</h2><p class="muted">Com estoque e sem nenhuma venda no período.</p><div class="list" id="r-idle"></div></section>';
+    },
+    update: function () {
+      var per = F.repPer, t = today(), first7 = lastDays(7)[0];
+      var inPer = function (d) { if (!d) return false; return per === 'all' ? true : per === 'today' ? d === t : per === 'month' ? d.slice(0, 7) === t.slice(0, 7) : d >= first7 && d <= t; };
+      var sales = col('sales').filter(function (s) { return inPer(s.day); });
+      var refunds = sum(col('returns').filter(function (r) { return inPer(r.day); }), function (r) { return r.refund; });
+      var desp = sum(col('expenses').filter(function (x) { return inPer(x.date); }), function (x) { return x.amount; });
+      var receita = sum(sales, function (s) { return s.total; }), custo = 0, byProd = {}, byCat = {}, byBrand = {}, byPay = {}, sold = {};
+      sales.forEach(function (s) {
+        byPay[s.pay] = (byPay[s.pay] || 0) + s.total;
+        (s.items || []).forEach(function (i) {
+          var rev = i.price * i.qty, p = DB.get('products', i.pid); custo += (i.cost || 0) * i.qty; sold[i.pid] = 1;
+          var k = byProd[i.name] || (byProd[i.name] = { qty: 0, rev: 0 }); k.qty += i.qty; k.rev += rev;
+          var c = p && p.category ? p.category : 'Outros'; byCat[c] = (byCat[c] || 0) + rev;
+          var b = p && p.brand ? p.brand : 'Sem marca'; byBrand[b] = (byBrand[b] || 0) + rev;
+        });
+      });
+      var bruto = receita - refunds - custo;
+      $('r-sum').innerHTML = kpis([['Vendas', money(receita), sales.length + ' vendas'], ['Ticket médio', money(sales.length ? receita / sales.length : 0), ''], ['Lucro bruto', money(bruto), 'vendas − devoluções − custo'], ['Resultado após despesas', money(bruto - desp), 'despesas: ' + money(desp)]]);
+      var days = per === 'today' ? [] : per === '7' ? lastDays(7) : per === 'month' ? Array.from({ length: parseInt(t.slice(8), 10) }, function (_, i) { return t.slice(0, 8) + U.pad(i + 1); }) : lastDays(30);
+      $('r-chartc').hidden = !days.length;
+      if (days.length) {
+        var all = col('sales'), ser = days.map(function (d) { return { label: days.length > 10 ? String(parseInt(d.slice(8), 10)) : U.wd(d), value: sum(all.filter(function (s) { return s.day === d; }), function (s) { return s.total; }), hi: d === t }; });
+        $('r-chart').innerHTML = sum(ser, function (x) { return x.value; }) > 0 ? barChart(ser, 'Vendas por dia') : empty('Sem vendas no período.');
+      }
+      $('r-top').innerHTML = hbars(Object.keys(byProd).map(function (k) { return [k + ' · ' + byProd[k].qty + ' un.', byProd[k].rev]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8));
+      $('r-pay').innerHTML = hbars(topN(byPay, 6)); $('r-cat').innerHTML = hbars(topN(byCat, 8)); $('r-brand').innerHTML = hbars(topN(byBrand, 8));
+      var idle = col('products').filter(function (p) { return p.stock > 0 && !sold[p.id]; }).sort(function (a, b) { return b.stock * b.price - a.stock * a.price; }).slice(0, 8);
+      $('r-idle').innerHTML = idle.length ? idle.map(function (p) { return '<div class="item"><div class="grow"><b>' + esc(p.name) + '</b>' + (p.variation ? ' <span class="muted">· ' + esc(p.variation) + '</span>' : '') + '</div>' + badge(p.stock + ' un. · ' + money(p.stock * p.price)) + '</div>'; }).join('') : empty('Nenhum produto parado no período.');
+    }
+  };
+  N.repPer = function (el) { F.repPer = el.value; App.update(); };
+
+  /* ================= CONFIGURAÇÕES ================= */
+  V.config = {
+    render: function () {
+      var cfg = DB.settings();
+      return phead('Dados da loja, aparência e backup.') +
+        '<section class="card"><h2>Logomarca</h2><div id="c-logo"></div></section>' +
+        '<section class="card"><h2>Dados da loja e do cupom</h2><p class="muted">Estas informações saem no topo e no rodapé do cupom.</p><form class="form" data-submit="cfg">' +
+        '<label class="full">Nome da loja<input name="shopName" value="' + esc(cfg.shopName || '') + '" placeholder="' + esc(C.name) + '" autocomplete="off"></label>' +
+        '<label class="full">Slogan ou descrição<input name="tag" value="' + esc(cfg.tag || '') + '" placeholder="Ex.: Perfumaria e maquiagem" autocomplete="off"></label>' +
+        '<label class="full">Endereço<input name="addr" value="' + esc(cfg.addr || '') + '" autocomplete="street-address"></label>' +
+        '<label>CNPJ ou CPF<input name="doc" value="' + esc(cfg.doc || '') + '" inputmode="numeric" autocomplete="off"></label>' +
+        '<label>WhatsApp da loja<input name="phone" type="tel" value="' + esc(cfg.phone || '') + '" inputmode="tel" autocomplete="off"></label>' +
+        '<label class="full">Mensagem no rodapé<input name="foot" list="foot-list" value="' + esc(cfg.foot || '') + '" placeholder="Obrigado pela preferência! Volte sempre." autocomplete="off"></label>' +
+        '<datalist id="foot-list"><option value="Obrigado pela preferência! Volte sempre."><option value="Troca em até 7 dias com este cupom."><option value="Siga a gente no Instagram!"></datalist>' +
+        '<label>Papel do cupom<select name="paper">' + opts([['p80', 'Bobina 80 mm'], ['a4', 'Folha A4']], cfg.paper === 'a4' ? 'a4' : 'p80') + '</select></label>' +
+        '<label class="chk" style="align-self:end"><input name="logoOnReceipt" type="checkbox"' + (cfg.logoOnReceipt === false ? '' : ' checked') + '> Mostrar a logo no cupom</label>' +
+        '<div class="full row"><button class="btn" type="submit">Salvar</button></div></form></section>' +
+        '<div id="c-conta"></div>' +
+        '<section class="card"><h2>Aparência</h2><label>Tema<select data-in="theme">' + opts([['auto', 'Automático (segue o aparelho)'], ['light', 'Claro'], ['dark', 'Escuro']], cfg.theme || 'auto') + '</select></label></section>' +
+        '<section class="card"><h2>Aplicativo</h2><div id="c-install"></div></section>' +
+        '<section class="card"><h2>Dados e backup</h2><p class="muted">Os dados ficam salvos neste aparelho. Faça backup com frequência e guarde o arquivo em local seguro.</p><div id="c-storage" class="badges" style="margin:0"></div>' +
+        '<div class="row">' + btn(I('download') + ' Baixar backup', 'cfg-export') + '<label class="btn ghost" style="cursor:pointer">' + I('upload') + ' Restaurar backup<input type="file" accept="application/json,.json" data-file="import" hidden></label></div></section>' +
+        '<section class="card"><h2>Exemplos e limpeza</h2><div class="row">' + btn('Carregar dados de exemplo', 'cfg-seed', '', 'ghost') + btn(I('trash') + ' Apagar todos os dados', 'cfg-wipe', '', 'danger') + '</div></section>';
+    },
+    update: function () {
+      var st = DB.settings(), has = /^data:image\//.test(st.logo || '');
+      if (window.Cloud) $('c-conta').innerHTML = Cloud.accountHtml();
+      $('c-logo').innerHTML = '<p class="muted">Ao enviar a logo, o sistema usa a cor principal dela nos botões, no painel e nos gráficos, e a logo aparece no menu e no cupom.</p>' +
+        (has ? '<div class="logo-prev"><img src="' + st.logo + '" alt="Sua logomarca"></div>' : '') +
+        '<div class="row"><label class="btn" style="cursor:pointer">' + I('upload') + (has ? ' Trocar logomarca' : ' Enviar logomarca') + '<input type="file" accept="image/*" data-file="logo" hidden></label>' +
+        (has ? btn(I('trash') + ' Remover', 'logo-remove', '', 'ghost') : '') + '</div>';
+      var standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+      $('c-install').innerHTML = standalone ? '<p>' + badge('Aplicativo instalado', 'ok') + '</p>' :
+        (window.__installEvt ? '<p class="muted">Instale para abrir direto da tela inicial, em tela cheia e sem internet.</p>' + btn(I('download') + ' Instalar aplicativo', 'cfg-install') :
+          '<p class="muted">Para instalar: no <b>Chrome</b> (Android ou computador) use o menu ⋮ → “Instalar aplicativo”. No <b>iPhone (Safari)</b> toque em Compartilhar → “Adicionar à Tela de Início”.</p>');
+      var n = function (c) { return DB.list(c).length; };
+      $('c-storage').innerHTML = badge(n('products') + ' produtos') + badge(n('clients') + ' clientes') + badge(n('sales') + ' vendas') + badge(DB.persistent() ? 'Salvo neste aparelho' : 'Armazenamento indisponível: dados só durante esta sessão', DB.persistent() ? 'ok' : 'bad');
+    }
+  };
+  S.cfg = function (form) {
+    var d = Object.fromEntries(new FormData(form)), t = function (k) { return (d[k] || '').trim(); };
+    DB.saveSettings({ shopName: t('shopName'), tag: t('tag'), addr: t('addr'), doc: t('doc'), phone: t('phone'), foot: t('foot'), paper: d.paper === 'a4' ? 'a4' : 'p80', logoOnReceipt: !!d.logoOnReceipt });
+    UI.toast('Dados da loja salvos.');
+  };
+  N.theme = function (el) { DB.saveSettings({ theme: el.value }); };
+  A['cfg-install'] = function () { var e = window.__installEvt; if (!e) return; e.prompt(); e.userChoice.then(function () { window.__installEvt = null; App.update(); }); };
+  A['cfg-export'] = function () {
+    var blob = new Blob([JSON.stringify(DB.exportAll(), null, 1)], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'gestao-comercial-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500); UI.toast('Backup gerado.');
+  };
+  FL.import = function (el) {
+    var f = el.files && el.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var obj; try { obj = JSON.parse(r.result); } catch (e) { UI.toast('Arquivo inválido.', 'bad'); return; }
+      UI.confirm({ title: 'Restaurar backup?', text: 'Os dados atuais serão substituídos pelos do arquivo.', ok: 'Restaurar', danger: true }).then(function (ok) {
+        if (!ok) return; try { DB.importAll(obj); UI.toast('Backup restaurado.'); } catch (e) { UI.toast(e.message, 'bad'); }
+      });
+    };
+    r.readAsText(f); el.value = '';
+  };
+  A['cfg-seed'] = function () {
+    UI.confirm({ title: 'Carregar exemplos?', text: 'Produtos, clientes e vendas de exemplo serão adicionados aos seus dados.', ok: 'Carregar' }).then(function (ok) { if (ok) A.seed(); });
+  };
+  A['cfg-wipe'] = function () {
+    UI.confirm({ title: 'Apagar todos os dados?', text: 'Produtos, clientes, vendas e financeiro serão apagados deste aparelho. Baixe um backup antes se precisar.', ok: 'Apagar tudo', danger: true }).then(function (ok) { if (ok) { DB.clearAll(); F.cart = []; UI.toast('Dados apagados.'); } });
+  };
+})();
+
+/* Cupom de venda estilo supermercado: tela, PDF (gerado aqui, sem internet), WhatsApp e impressão.
+   As mesmas linhas alimentam a tela, o PDF e o texto, então os três saem iguais. */
+(function () {
+  'use strict';
+  var $ = U.$, esc = U.esc, money = U.money, pad = U.pad;
+  var cur = null;
+
+  var cfg = function () { return DB.settings(); };
+  var paper = function () { return cfg().paper === 'a4' ? 'a4' : 'p80'; };
+  var num6 = function (n) { return String(n || 0).padStart(6, '0'); };
+  var when = function (at) { var d = new Date(at); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+  var clean = function (s) {
+    return String(s == null ? '' : s).replace(/[\u00a0\u202f]/g, ' ').replace(/[\u2013\u2014\u2212]/g, '-').replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"').replace(/\u00d7/g, 'x').replace(/\u2022/g, '*');
+  };
+  var hasLogo = function () { var c = cfg(); return !!(c.logo && c.logoJpg) && c.logoOnReceipt !== false; };
+
+  /* ---------- linhas do cupom ---------- */
+  function lines(s) {
+    var st = cfg(), L = [];
+    var T = function (t, o) { L.push(Object.assign({ k: 't', t: clean(t) }, o)); };
+    var LR = function (l, r, o) { L.push(Object.assign({ k: 'lr', l: clean(l), r: clean(r) }, o)); };
+    var HR = function () { L.push({ k: 'hr' }); };
+    if (hasLogo()) L.push({ k: 'logo' });
+    T(st.shopName || APP_CONFIG.name, { c: 1, b: 1, s: 1.15 });
+    if (st.tag) T(st.tag, { c: 1 });
+    if (st.addr) T(st.addr, { c: 1 });
+    if (st.doc) T('CNPJ/CPF: ' + st.doc, { c: 1 });
+    if (st.phone) T('WhatsApp: ' + st.phone, { c: 1 });
+    HR();
+    T('CUPOM DE VENDA', { c: 1, b: 1 });
+    T('Sem valor fiscal', { c: 1 });
+    LR('Nº ' + num6(s.num), when(s.at));
+    if (s.clientName) T('Cliente: ' + s.clientName);
+    HR();
+    LR('ITEM / DESCRIÇÃO', 'TOTAL', { b: 1 });
+    var items = s.items || [], qty = 0;
+    items.forEach(function (i, ix) {
+      qty += i.qty;
+      T(pad(ix + 1) + ' ' + i.name, { b: 1 });
+      LR(i.qty + ' x ' + money(i.price), money(i.price * i.qty), { ind: 1 });
+    });
+    HR();
+    LR('Qtd. de itens', String(qty));
+    if (s.discount > 0) { LR('Subtotal', money(s.subtotal != null ? s.subtotal : s.total)); LR('Desconto', '-' + money(s.discount)); }
+    LR('TOTAL', money(s.total), { b: 1, s: 1.35 });
+    HR();
+    LR('Pagamento', s.pay);
+    if (s.cash > 0) { LR('Valor recebido', money(s.cash)); LR('Troco', money(s.change || 0)); }
+    HR();
+    T(st.foot || 'Obrigado pela preferência! Volte sempre.', { c: 1 });
+    return L;
+  }
+
+  /* ---------- tela ---------- */
+  function html(s) {
+    var st = cfg();
+    return lines(s).map(function (l) {
+      var sz = l.s ? ' style="font-size:' + l.s + 'em"' : '';
+      if (l.k === 'logo') return /^data:image\//.test(st.logo) ? '<img class="rc-logo" src="' + st.logo + '" alt="">' : '';
+      if (l.k === 'hr') return '<hr>';
+      if (l.k === 'lr') return '<div class="ln' + (l.b ? ' b' : '') + (l.ind ? ' ind' : '') + '"' + sz + '><span>' + esc(l.l) + '</span><span>' + esc(l.r) + '</span></div>';
+      return '<div class="' + (l.c ? 'c ' : '') + (l.b ? 'b' : '') + '"' + sz + '>' + esc(l.t) + '</div>';
+    }).join('') + '<div>&nbsp;</div>';
+  }
+
+  /* ---------- texto (WhatsApp) ---------- */
+  function text(s) {
+    var st = cfg(), L = [];
+    L.push('*' + (st.shopName || APP_CONFIG.name) + '*');
+    L.push('*CUPOM DE VENDA* - Nº ' + num6(s.num));
+    L.push(when(s.at));
+    if (s.clientName) L.push('Cliente: ' + s.clientName);
+    L.push('');
+    (s.items || []).forEach(function (i) { L.push('• ' + i.name); L.push('   ' + i.qty + ' x ' + money(i.price) + ' = ' + money(i.price * i.qty)); });
+    L.push('');
+    if (s.discount > 0) L.push('Desconto: -' + money(s.discount));
+    L.push('*TOTAL: ' + money(s.total) + '*');
+    L.push('Pagamento: ' + s.pay);
+    if (s.cash > 0) L.push('Recebido: ' + money(s.cash) + ' · Troco: ' + money(s.change || 0));
+    L.push('', st.foot || 'Obrigado pela preferência!');
+    if (st.phone) L.push('WhatsApp: ' + st.phone);
+    L.push('(Sem valor fiscal)');
+    return L.map(clean).join('\n');
+  }
+
+  /* ---------- PDF feito à mão (Courier, sem biblioteca) ---------- */
+  function toBytes(str) { var o = new Uint8Array(str.length); for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); o[i] = c < 256 ? c : 63; } return o; }
+  var pdfEsc = function (s) { return s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); };
+  function wrap(t, cols) {
+    var words = t.split(' '), out = [], cur2 = '';
+    words.forEach(function (w) {
+      while (w.length > cols) { if (cur2) { out.push(cur2); cur2 = ''; } out.push(w.slice(0, cols)); w = w.slice(cols); }
+      if (!cur2) cur2 = w; else if ((cur2 + ' ' + w).length <= cols) cur2 += ' ' + w; else { out.push(cur2); cur2 = w; }
+    });
+    if (cur2 || !out.length) out.push(cur2);
+    return out;
+  }
+  function pdf(s) {
+    var st = cfg(), a4 = paper() === 'a4', logo = hasLogo();
+    var W = a4 ? 595.28 : 226.77, M = a4 ? 40 : 10, base = a4 ? 10 : 8, usable = W - 2 * M, LH = 1.3, CW = 0.6;
+    var rows = [];
+    lines(s).forEach(function (l) {
+      if (l.k === 'logo') return;
+      var size = base * (l.s || 1), cols = Math.floor(usable / (CW * size));
+      if (l.k === 'hr') rows.push({ text: '-'.repeat(Math.floor(usable / (CW * base))), size: base });
+      else if (l.k === 't') wrap(l.t, cols).forEach(function (t) { rows.push({ text: t, size: size, bold: l.b, center: l.c }); });
+      else {
+        var left = (l.ind ? '   ' : '') + l.l;
+        if (left.length + l.r.length + 1 <= cols) rows.push({ text: left + ' '.repeat(cols - left.length - l.r.length) + l.r, size: size, bold: l.b });
+        else { wrap(left, cols).forEach(function (t) { rows.push({ text: t, size: size, bold: l.b }); }); rows.push({ text: ' '.repeat(Math.max(0, cols - l.r.length)) + l.r, size: size, bold: l.b }); }
+      }
+    });
+    var logoW = a4 ? 150 : 110, logoH = logo ? Math.min(logoW * st.logoH / st.logoW, a4 ? 110 : 80) : 0;
+    if (logo && logoW * st.logoH / st.logoW > logoH) logoW = logoH * st.logoW / st.logoH;
+    var rowsH = rows.reduce(function (a, r) { return a + r.size * LH; }, 0);
+    var H = a4 ? 841.89 : M + (logo ? logoH + 8 : 0) + rowsH + M + 14;
+    var pages = [], ops = [], y = M;
+    if (logo) { ops.push('q ' + logoW.toFixed(2) + ' 0 0 ' + logoH.toFixed(2) + ' ' + ((W - logoW) / 2).toFixed(2) + ' ' + (H - M - logoH).toFixed(2) + ' cm /Im1 Do Q'); y += logoH + 8; }
+    rows.forEach(function (r) {
+      var rh = r.size * LH;
+      if (y + rh > H - M) { pages.push(ops.join('\n')); ops = []; y = M; }
+      var x = r.center ? M + (usable - r.text.length * CW * r.size) / 2 : M;
+      ops.push('BT /' + (r.bold ? 'F2' : 'F1') + ' ' + r.size.toFixed(2) + ' Tf ' + x.toFixed(2) + ' ' + (H - y - r.size).toFixed(2) + ' Td (' + pdfEsc(r.text) + ') Tj ET');
+      y += rh;
+    });
+    pages.push(ops.join('\n'));
+
+    var chunks = [], len = 0, off = {};
+    function push(x) { var b = typeof x === 'string' ? toBytes(x) : x; chunks.push(b); len += b.length; }
+    function obj(n) { off[n] = len; push(n + ' 0 obj\n'); }
+    var pageObj = function (i) { return 6 + i * 2; }, contObj = function (i) { return 7 + i * 2; }, total = 5 + pages.length * 2;
+    push('%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n');
+    obj(1); push('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    obj(2); push('<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map(function (p, i) { return pageObj(i) + ' 0 R'; }).join(' ') + '] >>\nendobj\n');
+    obj(3); push('<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>\nendobj\n');
+    obj(4); push('<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>\nendobj\n');
+    obj(5);
+    if (logo) {
+      var bin = atob(st.logoJpg), jpg = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) jpg[i] = bin.charCodeAt(i);
+      push('<< /Type /XObject /Subtype /Image /Width ' + st.logoW + ' /Height ' + st.logoH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n');
+      push(jpg); push('\nendstream\nendobj\n');
+    } else push('null\nendobj\n');
+    pages.forEach(function (content, i) {
+      obj(pageObj(i));
+      push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W.toFixed(2) + ' ' + H.toFixed(2) + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>' + (logo ? ' /XObject << /Im1 5 0 R >>' : '') + ' >> /Contents ' + contObj(i) + ' 0 R >>\nendobj\n');
+      obj(contObj(i)); push('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream\nendobj\n');
+    });
+    var xrefAt = len, xref = 'xref\n0 ' + (total + 1) + '\n0000000000 65535 f \n';
+    for (var n = 1; n <= total; n++) xref += String(off[n]).padStart(10, '0') + ' 00000 n \n';
+    push(xref); push('trailer\n<< /Size ' + (total + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefAt + '\n%%EOF\n');
+    var out = new Uint8Array(len), pos = 0;
+    chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    return out;
+  }
+
+  /* ---------- ações ---------- */
+  var pdfName = function (s) { return 'Cupom-' + num6(s.num) + '.pdf'; };
+  function saveFile(bytes, name) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    var a = document.createElement('a');
+    a.href = 'data:application/pdf;base64,' + btoa(bin); a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function waOpen(phone, txt) {
+    var f = U.digits(phone); if (f && f.length <= 11) f = '55' + f;
+    var a = document.createElement('a');
+    a.href = 'https://wa.me/' + f + '?text=' + encodeURIComponent(txt); a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500);
+  }
+  function clientPhone(s) { var c = s.clientId ? DB.get('clients', s.clientId) : null; return c ? c.phone : ''; }
+  function sendText(s) {
+    var t = text(s);
+    try { if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {}); } catch (e) {}
+    waOpen(clientPhone(s), t);
+  }
+
+  var Receipt = window.Receipt = { lines: lines, html: html, text: text, pdf: pdf };
+  Receipt.show = function (s) {
+    cur = s;
+    UI.sheet('Cupom nº ' + num6(s.num),
+      '<div class="paperwrap"><div class="paper ' + paper() + '" id="paper">' + html(s) + '</div></div>' +
+      '<div class="rc-actions">' +
+      '<button class="btn" type="button" data-act="rc-pdf">' + Icon('download') + ' Baixar PDF</button>' +
+      '<button class="btn" type="button" data-act="rc-wa">' + Icon('whatsapp') + ' WhatsApp</button>' +
+      '<button class="btn ghost" type="button" data-act="rc-wat">WhatsApp em texto</button>' +
+      '<button class="btn ghost" type="button" data-act="rc-print">' + Icon('receipt') + ' Imprimir</button></div>' +
+      '<label>Papel<select data-in="rcPaper"><option value="p80"' + (paper() === 'p80' ? ' selected' : '') + '>Bobina 80 mm</option><option value="a4"' + (paper() === 'a4' ? ' selected' : '') + '>Folha A4</option></select></label>' +
+      '<button class="btn ghost" type="button" data-act="close-sheet">Fechar</button>');
+  };
+  Actions['rc-pdf'] = function () { if (!cur) return; try { saveFile(pdf(cur), pdfName(cur)); UI.toast('PDF salvo: ' + pdfName(cur)); } catch (e) { UI.toast('Não foi possível gerar o PDF.', 'bad'); } };
+  Actions['rc-wat'] = function () { if (cur) sendText(cur); };
+  Actions['rc-print'] = function () { try { window.print(); } catch (e) { UI.toast('Não foi possível imprimir aqui.', 'bad'); } };
+  Actions['rc-wa'] = async function () {
+    if (!cur) return;
+    try {
+      var file = new File([pdf(cur)], pdfName(cur), { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Cupom' }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    UI.toast('Este aparelho não anexa PDF direto. Abrindo o WhatsApp com o cupom em texto.');
+    sendText(cur);
+  };
+  Inputs.rcPaper = function (el) { DB.saveSettings({ paper: el.value }); var p = $('paper'); if (p) p.className = 'paper ' + paper(); };
+})();
+
+/* Logomarca: lê a imagem, guarda uma versão pequena e muda as cores do sistema conforme a cor principal da logo. */
+(function () {
+  'use strict';
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+  function rgb2hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
+    if (d) {
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h *= 60;
+    }
+    return [h, s, l];
+  }
+  var hsl = function (h, s, l) { return 'hsl(' + Math.round(h) + ' ' + Math.round(s) + '% ' + Math.round(l) + '%)'; };
+  function hex(h, s, l) {
+    s /= 100; l /= 100;
+    var a = s * Math.min(l, 1 - l), f = function (n) { var k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1))); };
+    var x = function (v) { return Math.round(255 * v).toString(16).padStart(2, '0'); };
+    return '#' + x(f(0)) + x(f(8)) + x(f(4));
+  }
+
+  /* cor dominante: ignora branco, preto, cinza e transparente */
+  function dominant(data, minSat) {
+    var bins = []; for (var i = 0; i < 12; i++) bins.push({ w: 0, hs: 0, s: 0, l: 0 });
+    var step = Math.max(1, Math.floor(data.length / 4 / 5000)) * 4;
+    for (var p = 0; p < data.length; p += step) {
+      if (data[p + 3] < 200) continue;
+      var c = rgb2hsl(data[p], data[p + 1], data[p + 2]);
+      if (c[2] > 0.93 || c[2] < 0.07 || c[1] < minSat) continue;
+      var w = c[1] * (1 - Math.abs(c[2] - 0.5)), hs = (c[0] + 15) % 360, b = bins[Math.floor(hs / 30)];
+      b.w += w; b.hs += hs * w; b.s += c[1] * w; b.l += c[2] * w;
+    }
+    var list = bins.filter(function (b) { return b.w > 0; }).sort(function (a, b) { return b.w - a.w; });
+    if (!list.length) return null;
+    var tot = list.reduce(function (a, b) { return a + b.w; }, 0);
+    var out = list.filter(function (b, i) { return i === 0 || b.w / tot > 0.08; }).slice(0, 4).map(function (b) { return { h: Math.round((b.hs / b.w - 15 + 360) % 360), s: Math.round(b.s / b.w * 100) }; });
+    return out;
+  }
+
+  function loadImage(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onerror = function () { rej(new Error('Não foi possível ler o arquivo.')); };
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () { res(img); };
+        img.onerror = function () { rej(new Error('Esta imagem não pôde ser aberta. Use PNG, JPG ou SVG.')); };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  var Brand = window.Brand = {};
+
+  Brand.fromFile = async function (file) {
+    if (!/^image\//.test(file.type) && !/\.(png|jpe?g|gif|webp|svg|bmp|avif)$/i.test(file.name || '')) throw new Error('Escolha um arquivo de imagem (PNG, JPG ou SVG).');
+    if (file.size > 6 * 1024 * 1024) throw new Error('Imagem muito grande. Use um arquivo de até 6 MB.');
+    var img = await loadImage(file);
+    var iw = img.naturalWidth || 300, ih = img.naturalHeight || 300, sc = Math.min(1, 360 / Math.max(iw, ih));
+    var w = Math.max(1, Math.round(iw * sc)), h = Math.max(1, Math.round(ih * sc));
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, w, h);
+    var png = cv.toDataURL('image/png'), data = cx.getImageData(0, 0, w, h).data;
+    var pal = dominant(data, 0.22) || dominant(data, 0.08) || [{ h: 220, s: 0 }], color = pal[0];
+    var cv2 = document.createElement('canvas'); cv2.width = w; cv2.height = h;
+    var c2 = cv2.getContext('2d'); c2.fillStyle = '#fff'; c2.fillRect(0, 0, w, h); c2.drawImage(img, 0, 0, w, h);
+    return { logo: png, logoJpg: cv2.toDataURL('image/jpeg', 0.88).split(',')[1], logoW: w, logoH: h, brand: { h: color.h, s: color.s }, palette: pal };
+  };
+
+  Brand.apply = function () {
+    var st = DB.settings(), b = st.brand, el = document.getElementById('brand-style');
+    if (!el) { el = document.createElement('style'); el.id = 'brand-style'; document.head.appendChild(el); }
+    var css = '', meta = document.querySelector('meta[name="theme-color"]');
+    if (b) {
+      var h = b.h, gray = b.s < 8, sat = gray ? 0 : clamp(b.s, 40, 80), acc = gray ? 0 : clamp(b.s, 50, 95);
+      var light = '--primary:' + hsl(h, sat, 22) + ';--primary-soft:' + hsl(h, gray ? 0 : 40, 92) + ';--hero-1:' + hsl(h, sat, 13) + ';--hero-2:' + hsl(h, sat, 27) + ';--hero-muted:' + hsl(h, gray ? 0 : 40, 80) + ';--accent:' + hsl(h, acc, 46) + ';--bar:' + hsl(h, gray ? 0 : 32, 70) + ';';
+      var dark = '--primary:' + hsl(h, Math.min(sat, 50), 36) + ';--primary-soft:' + hsl(h, gray ? 0 : 30, 16) + ';--accent:' + hsl(h, acc, 62) + ';--bar:' + hsl(h, gray ? 0 : 30, 34) + ';';
+      css = ':root{' + light + '}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){' + dark + '}}:root[data-theme="dark"]{' + dark + '}';
+      if (meta) meta.setAttribute('content', hex(h, sat, 13));
+    } else if (meta) meta.setAttribute('content', '#0f3329');
+    if (el.textContent !== css) el.textContent = css;
+    var sn = document.getElementById('shop-name'), stg = document.getElementById('shop-tag'), nm = (st.shopName || '').trim() || 'Gestão Comercial';
+    if (sn && sn.textContent !== nm) sn.textContent = nm;
+    if (stg) { var tg = (st.tag || '').trim() || 'Loja de cosméticos'; if (stg.textContent !== tg) stg.textContent = tg; }
+    if (document.title !== nm) document.title = nm;
+    var custom = /^data:image\//.test(st.logo || '');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-logo]'), function (img) {
+      if (!img.dataset.def) img.dataset.def = img.getAttribute('src');
+      var src = custom ? st.logo : img.dataset.def;
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      if (custom) img.setAttribute('data-custom', ''); else img.removeAttribute('data-custom');
+    });
+  };
+
+  function swatches(st) {
+    var cur = st.brand || {}, pal = (st.palette && st.palette.length ? st.palette : [cur]).concat([{ h: 220, s: 0 }]);
+    return pal.map(function (c) {
+      var on = c.h === cur.h && c.s === cur.s;
+      return '<button type="button" class="sw' + (on ? ' on' : '') + '" data-act="brand-pick" data-h="' + c.h + '" data-s="' + c.s + '" aria-label="Usar esta cor" style="background:' + (c.s < 8 ? hsl(c.h, 0, 22) : hsl(c.h, clamp(c.s, 40, 80), 30)) + '"></button>';
+    }).join('');
+  }
+  function msg(t, bad) { var m = document.getElementById('brand-msg'); if (m) m.innerHTML = t ? '<p class="brand-msg' + (bad ? ' bad' : '') + '">' + U.esc(t) + '</p>' : ''; }
+  Actions['brand-pick'] = function (el) { DB.saveSettings({ brand: { h: +el.dataset.h, s: +el.dataset.s } }); refreshSheet(); msg('Cor aplicada.'); };
+  Inputs.brandColor = function (el) {
+    var v = el.value, r = parseInt(v.slice(1, 3), 16), g = parseInt(v.slice(3, 5), 16), b = parseInt(v.slice(5, 7), 16), c = rgb2hsl(r, g, b);
+    DB.saveSettings({ brand: { h: Math.round(c[0]), s: Math.round(c[1] * 100) } });
+  };
+  function sheetHtml() {
+    var st = DB.settings(), has = /^data:image\//.test(st.logo || ''), esc = U.esc;
+    return '<div id="brand-sheet"><p class="muted">Envie a logo da loja. O sistema muda as cores para combinar com ela e mostra a logo e o nome no menu, no painel, no cupom e no PDF.</p>' +
+      '<div id="brand-msg"></div><div class="logo-prev big">' + (has ? '<img src="' + st.logo + '" alt="Sua logomarca">' : '<span class="muted">Nenhuma logo enviada ainda</span>') + '</div>' +
+      '<div class="row"><label class="btn" style="cursor:pointer">' + Icon('upload') + (has ? ' Trocar logo' : ' Enviar logo') + '<input type="file" accept="image/*" data-file="logo" hidden></label>' +
+      (has ? '<button class="btn ghost" type="button" data-act="logo-remove">' + Icon('trash') + ' Remover</button>' : '') + '</div>' +
+      (has ? '<h3 style="margin:16px 0 4px;font-size:15px">Cor do sistema</h3><div class="swatches">' + swatches(st) + '<label class="sw-pick"><input type="color" data-in="brandColor" value="' + hex(st.brand ? st.brand.h : 150, st.brand ? st.brand.s : 50, 30) + '"> outra cor</label></div>' : '') +
+      '<form class="form" data-submit="brandSave" style="margin-top:14px">' +
+      '<label class="full">Nome da loja<input name="shopName" value="' + esc(st.shopName || '') + '" placeholder="Ex.: Bella Aurora Cosméticos" autocomplete="off"></label>' +
+      '<label class="full">Slogan<input name="tag" value="' + esc(st.tag || '') + '" placeholder="Ex.: Perfumaria e maquiagem" autocomplete="off"></label>' +
+      '<div class="full row"><button class="btn" type="submit">Salvar</button><button class="btn ghost" type="button" data-act="close-sheet">Fechar</button></div></form></div>';
+  }
+  function refreshSheet() { var e = document.getElementById('brand-sheet'); if (e) { var f = e.querySelector('input[name="shopName"]'); var keep = f && document.activeElement === f; e.outerHTML = sheetHtml(); void keep; } }
+  Actions['brand-open'] = function () { UI.sheet('Personalizar sua loja', sheetHtml()); };
+  Submits.brandSave = function (form) {
+    var d = Object.fromEntries(new FormData(form));
+    DB.saveSettings({ shopName: (d.shopName || '').trim(), tag: (d.tag || '').trim() });
+    UI.toast('Nome da loja salvo.'); UI.closeSheet();
+  };
+  Actions['logo-remove'] = function () {
+    DB.saveSettings({ logo: '', logoJpg: '', logoW: 0, logoH: 0, brand: null });
+    UI.toast('Logomarca removida. Voltaram as cores padrão.'); refreshSheet();
+  };
+  Files.logo = async function (el) {
+    var f = el.files && el.files[0]; if (!f) return;
+    try {
+      var r = await Brand.fromFile(f);
+      DB.saveSettings(r);
+      refreshSheet();
+      var t = r.brand.s >= 8 ? 'Logo aplicada! As cores do sistema agora acompanham a logo. Se preferir outra cor, escolha abaixo.' : 'Logo aplicada! Ela é preto, branco ou cinza, então o sistema ficou em grafite. Você pode escolher outra cor abaixo.';
+      msg(t); UI.toast('Logo aplicada.');
+    } catch (e) { msg(e.message || 'Não foi possível usar esta imagem.', true); UI.toast(e.message || 'Não foi possível usar esta imagem.', 'bad'); }
+    el.value = '';
+  };
+})();
+
+/* Importar tabela de preços (Excel .xlsx, CSV ou texto colado): cadastra e atualiza vários produtos de uma vez.
+   O .xlsx é lido aqui mesmo, sem biblioteca externa, então funciona também sem internet. */
+(function () {
+  'use strict';
+  var $ = U.$, esc = U.esc, money = U.money, cmp = U.cmp;
+  var IMP = null;
+  var FIELDS = [
+    ['name', 'Nome do produto', true], ['price', 'Preço de venda'], ['cost', 'Preço de custo'], ['brand', 'Marca'],
+    ['category', 'Categoria'], ['variation', 'Variação (tom, ml)'], ['code', 'Código de barras'], ['stock', 'Estoque (só produtos novos)']
+  ];
+  var GUESS = [
+    ['cost', /custo|compra|atacado|tabela/i], ['price', /pre[cç]o.*(venda|vda|sugerid|final)|venda|pvp|pre[cç]o|valor/i],
+    ['name', /^(nome|produto|descri[cç][aã]o|item|mercadoria|artigo)|produto|descri/i], ['brand', /marca|fabricante|linha/i],
+    ['category', /categoria|grupo|departamento|se[cç][aã]o/i], ['variation', /varia[cç]|tom|^cor|tamanho|volume|fragr/i],
+    ['code', /c[oó]d|ean|barra|sku|ref/i], ['stock', /estoque|qtd|quant|saldo/i]
+  ];
+  var HEAD_RE = /produto|descri|nome|item|pre[cç]o|valor|custo|c[oó]d|ean|marca|categoria|estoque|qtd|quant/i;
+
+  /* ---------- leitura de arquivos ---------- */
+  function parseCSV(text) {
+    text = text.replace(/^\uFEFF/, '');
+    var first = text.split(/\r?\n/)[0] || '';
+    var delim = [';', '\t', ','].map(function (d) { return [d, first.split(d).length]; }).sort(function (a, b) { return b[1] - a[1]; })[0][0];
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === delim) { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += c;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim(); }); });
+  }
+
+  async function unzip(buf) {
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), e = u8.length - 22;
+    while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('Este arquivo não parece um Excel (.xlsx).');
+    var n = dv.getUint16(e + 10, true), p = dv.getUint32(e + 16, true), files = {};
+    for (var i = 0; i < n; i++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+      files[new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl))] = { method: dv.getUint16(p + 10, true), csize: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) };
+      p += 46 + nl + el + cl;
+    }
+    return {
+      names: Object.keys(files),
+      read: async function (name) {
+        var f = files[name]; if (!f) return null;
+        var l1 = dv.getUint16(f.off + 26, true), l2 = dv.getUint16(f.off + 28, true), s = f.off + 30 + l1 + l2, data = u8.subarray(s, s + f.csize);
+        if (f.method === 0) return new TextDecoder().decode(data);
+        if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador não lê Excel. Salve a planilha como CSV.');
+        return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      }
+    };
+  }
+  var colIdx = function (ref) { var l = ref.replace(/\d+/g, ''), n = 0; for (var i = 0; i < l.length; i++) n = n * 26 + l.charCodeAt(i) - 64; return n - 1; };
+
+  async function parseXLSX(buf) {
+    var z = await unzip(buf), ss = [], sx = await z.read('xl/sharedStrings.xml');
+    if (sx) new DOMParser().parseFromString(sx, 'application/xml').querySelectorAll('si').forEach(function (si) { ss.push(Array.prototype.map.call(si.querySelectorAll('t'), function (t) { return t.textContent; }).join('')); });
+    var sheets = z.names.filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); }).sort(function (a, b) { return parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10); });
+    for (var k = 0; k < sheets.length; k++) {
+      var doc = new DOMParser().parseFromString(await z.read(sheets[k]), 'application/xml'), rows = [];
+      doc.querySelectorAll('row').forEach(function (r) {
+        var row = [];
+        r.querySelectorAll('c').forEach(function (c) {
+          var t = c.getAttribute('t'), v = c.querySelector('v'), val = '';
+          if (t === 's' && v) val = ss[parseInt(v.textContent, 10)] || '';
+          else if (t === 'inlineStr') val = Array.prototype.map.call(c.querySelectorAll('t'), function (x) { return x.textContent; }).join('');
+          else if (v) val = (t === 'str' || t === 'b' || t === 'e') ? v.textContent : (isNaN(Number(v.textContent)) ? v.textContent : Number(v.textContent));
+          var ref = c.getAttribute('r'); row[ref ? colIdx(ref) : row.length] = val;
+        });
+        for (var i = 0; i < row.length; i++) if (row[i] === undefined) row[i] = '';
+        rows.push(row);
+      });
+      rows = rows.filter(function (r) { return r.some(function (x) { return String(x).trim(); }); });
+      if (rows.length >= 2) return rows;
+    }
+    throw new Error('Não encontrei uma tabela com dados nesse arquivo.');
+  }
+
+  function decode(buf) {
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) { return new TextDecoder('windows-1252').decode(buf); }
+  }
+
+  function num(v) {
+    if (typeof v === 'number') return v;
+    var s = String(v == null ? '' : v).replace(/R\$|\s/g, '');
+    if (!s) return 0;
+    if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    else s = s.replace(/,/g, '');
+    var n = parseFloat(s); return isNaN(n) ? 0 : n;
+  }
+
+  function setTable(rows) {
+    var hi = 0;
+    for (var i = 0; i < Math.min(10, rows.length); i++) {
+      var hits = rows[i].filter(function (c) { return typeof c === 'string' && HEAD_RE.test(c); }).length;
+      if (hits >= 2) { hi = i; break; }
+    }
+    var headers = rows[hi].map(function (h, i) { return String(h).trim() || 'Coluna ' + (i + 1); });
+    var map = {}, used = {};
+    GUESS.forEach(function (g) {
+      for (var c = 0; c < headers.length; c++) if (!used[c] && g[1].test(headers[c])) { map[g[0]] = c; used[c] = 1; break; }
+    });
+    IMP = { headers: headers, rows: rows.slice(hi + 1), map: map };
+  }
+
+  /* ---------- plano de importação ---------- */
+  function options() {
+    var g = function (id) { var e = $(id); return e ? e.value : ''; };
+    return { existing: g('imp-ex') || 'update', margin: parseFloat(g('imp-mg')) || 0, round: !!($('imp-r') && $('imp-r').checked), cat: g('imp-cat') };
+  }
+  function plan() {
+    var o = options(), prods = DB.list('products'), byCode = {}, byKey = {};
+    var key = function (n, v) { return (String(n).trim() + '|' + String(v || '').trim()).toLowerCase(); };
+    prods.forEach(function (p) { if (p.code) byCode[p.code] = p; byKey[key(p.name, p.variation)] = p; });
+    var out = [], seen = {};
+    IMP.rows.forEach(function (r) {
+      var get = function (f) { var c = IMP.map[f]; return c == null ? '' : r[c]; };
+      var name = String(get('name')).trim(); if (!name) return;
+      var price = num(get('price')), cost = num(get('cost'));
+      if (!price && cost && o.margin > 0) { price = cost * (1 + o.margin / 100); if (o.round) price = Math.floor(price) + 0.9; }
+      price = Math.round(price * 100) / 100;
+      var code = String(get('code')).trim(), variation = String(get('variation')).trim();
+      var exist = (code && byCode[code]) || byKey[key(name, variation)] || null;
+      var dup = seen[exist ? exist.id : key(name, variation)]; seen[exist ? exist.id : key(name, variation)] = 1;
+      out.push({ name: name, brand: String(get('brand')).trim(), category: String(get('category')).trim(), variation: variation, code: code, price: price, cost: cost,
+        stock: Math.max(0, Math.round(num(get('stock')))), exist: exist, skip: dup || (!!exist && o.existing === 'skip') || (!exist && !price && !cost) });
+    });
+    return { o: o, items: out };
+  }
+
+  /* ---------- telas ---------- */
+  function step1(msg) {
+    UI.sheet('Importar tabela de preços',
+      '<p class="muted">Cadastre ou atualize vários produtos de uma vez com a tabela do fornecedor. Aceita Excel (.xlsx), CSV ou linhas coladas de uma planilha.</p>' +
+      '<label class="btn" style="cursor:pointer">' + Icon('upload') + ' Escolher arquivo<input type="file" accept=".xlsx,.csv,.txt,.tsv,text/csv" data-file="priceTable" hidden></label>' +
+      '<label>Ou cole aqui as linhas (com o cabeçalho)<textarea id="imp-paste" rows="5" placeholder="Produto;Preço&#10;Batom cremoso;39,90"></textarea></label>' +
+      '<button class="btn ghost" type="button" data-act="imp-paste">Ler texto colado</button>' +
+      '<p class="msg bad" ' + (msg ? '' : 'hidden') + ' id="imp-err">' + esc(msg || '') + '</p>' +
+      '<p class="muted" style="font-size:13px">Tabela em PDF ou foto ainda não é lida automaticamente. Salve como Excel ou CSV, ou abra o PDF, copie as linhas e cole aqui.</p>');
+  }
+  function step2() {
+    var cs = APP_CONFIG.categories.slice(); DB.list('products').forEach(function (p) { if (p.category && cs.indexOf(p.category) < 0) cs.push(p.category); });
+    var hopts = '<option value="">— não usar —</option>' + IMP.headers.map(function (h, i) { return '<option value="' + i + '">' + esc(h) + '</option>'; }).join('');
+    UI.sheet('Importar tabela de preços',
+      '<p class="muted">Encontrei <b>' + IMP.rows.length + '</b> linhas. Confira quais colunas são cada informação.</p>' +
+      '<div class="form">' + FIELDS.map(function (f) {
+        return '<label>' + f[1] + (f[2] ? ' *' : '') + '<select data-in="impMap" data-field="' + f[0] + '">' + hopts + '</select></label>';
+      }).join('') + '</div>' +
+      '<div class="form"><label>Se o produto já existir<select id="imp-ex" data-in="impOpt"><option value="update">Atualizar preços</option><option value="skip">Ignorar</option></select></label>' +
+      '<label>Categoria dos novos (se a tabela não tiver)<select id="imp-cat" data-in="impOpt">' + cs.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Margem sobre o custo (%)<input id="imp-mg" type="number" min="0" step="1" inputmode="decimal" placeholder="Ex.: 80" data-in="impOpt"></label>' +
+      '<label class="chk" style="align-self:end"><input id="imp-r" type="checkbox" data-in="impOpt"> Terminar o preço em ,90</label></div>' +
+      '<p class="muted" style="font-size:13px">A margem só é usada nas linhas que têm custo e não têm preço de venda.</p>' +
+      '<div id="imp-sum" class="badges" style="margin:0"></div><div class="list" id="imp-prev"></div>' +
+      '<p class="msg bad" hidden id="imp-err"></p>' +
+      '<div class="row"><button class="btn" type="button" data-act="imp-run" id="imp-go">Importar</button><button class="btn ghost" type="button" data-act="imp-back">Voltar</button></div>');
+    FIELDS.forEach(function (f) { var s = document.querySelector('[data-field="' + f[0] + '"]'); if (s && IMP.map[f[0]] != null) s.value = String(IMP.map[f[0]]); });
+    preview();
+  }
+  function preview() {
+    var p = plan(), nNew = 0, nUp = 0, nSkip = 0;
+    p.items.forEach(function (i) { if (i.skip) nSkip++; else if (i.exist) nUp++; else nNew++; });
+    var noName = IMP.map.name == null;
+    $('imp-sum').innerHTML = '<span class="badge ok">' + nNew + ' novos</span><span class="badge warn">' + nUp + ' atualizados</span><span class="badge">' + nSkip + ' ignorados</span>';
+    $('imp-go').disabled = noName || (nNew + nUp === 0);
+    var e = $('imp-err'); e.hidden = !noName; e.textContent = noName ? 'Escolha a coluna do nome do produto.' : '';
+    $('imp-prev').innerHTML = p.items.slice(0, 6).map(function (i) {
+      return '<div class="item"><div class="grow"><b>' + esc(i.name) + '</b>' + (i.variation ? ' <span class="muted">· ' + esc(i.variation) + '</span>' : '') +
+        '<div class="muted">' + esc([i.brand, i.category, i.code].filter(Boolean).join(' · ')) + '</div></div><div style="text-align:right"><b class="num">' + money(i.price) + '</b>' + (i.cost ? '<div class="muted num" style="font-size:12px">custo ' + money(i.cost) + '</div>' : '') +
+        '</div><span class="badge ' + (i.skip ? '' : i.exist ? 'warn' : 'ok') + '">' + (i.skip ? 'Ignorar' : i.exist ? 'Atualizar' : 'Novo') + '</span></div>';
+    }).join('') || '<div class="empty">Nenhuma linha válida.</div>';
+  }
+
+  /* ---------- ações ---------- */
+  Actions['imp-open'] = function () { IMP = null; step1(); };
+  Actions['imp-back'] = function () { step1(); };
+  Inputs.impMap = function (el) { IMP.map[el.dataset.field] = el.value === '' ? null : parseInt(el.value, 10); preview(); };
+  Inputs.impOpt = function () { preview(); };
+  function fail(m) { var e = $('imp-err'); if (e) { e.hidden = false; e.textContent = m; } else step1(m); }
+  Files.priceTable = async function (el) {
+    var f = el.files && el.files[0]; if (!f) return;
+    try {
+      var buf = await f.arrayBuffer(), rows;
+      if (/\.xls$/i.test(f.name)) throw new Error('Arquivo .xls antigo. Abra no Excel e salve como .xlsx ou CSV.');
+      rows = /\.xlsx$/i.test(f.name) ? await parseXLSX(buf) : parseCSV(decode(buf));
+      if (rows.length < 2) throw new Error('A tabela precisa ter o cabeçalho e ao menos uma linha de produto.');
+      setTable(rows); step2();
+    } catch (e) { fail(e.message || 'Não consegui ler este arquivo.'); }
+    el.value = '';
+  };
+  Actions['imp-paste'] = function () {
+    var t = ($('imp-paste').value || '').trim(), rows = t ? parseCSV(t) : [];
+    if (rows.length < 2) { fail('Cole o cabeçalho e ao menos uma linha de produto.'); return; }
+    setTable(rows); step2();
+  };
+  Actions['imp-run'] = function () {
+    var p = plan(), nNew = 0, nUp = 0, t = Date.now();
+    p.items.forEach(function (i) {
+      if (i.skip) return;
+      if (i.exist) {
+        var u = { updatedAt: t }; if (i.price) u.price = i.price; if (i.cost) u.cost = i.cost;
+        DB.update('products', i.exist.id, u); nUp++;
+      } else {
+        DB.add('products', { name: i.name, brand: i.brand, category: i.category || p.o.cat || APP_CONFIG.categories[0], variation: i.variation, code: i.code, lot: '',
+          price: i.price, cost: i.cost, stock: i.stock, minStock: 3, expiry: '', createdAt: t, updatedAt: t }); nNew++;
+      }
+    });
+    IMP = null; UI.closeSheet(); UI.toast(nNew + ' produtos novos e ' + nUp + ' atualizados.');
+  };
+})();
+
+/* Conta, acesso e sincronização (Supabase) — mesmo modelo do Agenda de Vendas.
+   - Cliente cria a conta dele; a loja aparece no Painel NR Systems (tabela cm_lojas).
+   - Você libera/suspende por prazo no painel; o app obedece.
+   - Os dados ficam no aparelho (rápido, funciona offline) e sobem para o banco (tabela cos_dados). */
+(function () {
+  'use strict';
+  var CFG = (window.APP_CONFIG || {}).cloud, $ = U.$, esc = U.esc;
+  var Cloud = window.Cloud = { status: '', email: '' };
+  if (!CFG || !CFG.url || !CFG.key || window.__PREVIEW) { Cloud.off = true; Cloud.accountHtml = function () { return ''; }; return; }
+
+  var LS = localStorage, T = null, pulling = false, tm = 0, renewing = null, blocked = false;
+  var get = function (k) { try { return LS.getItem(k); } catch (e) { return null; } };
+  var put = function (k, v) { try { LS.setItem(k, v); } catch (e) {} };
+  var del = function (k) { try { LS.removeItem(k); } catch (e) {} };
+  var isOwner = function () { return !!T && !!CFG.ownerEmail && (T.email || '').toLowerCase() === CFG.ownerEmail.toLowerCase(); };
+
+  /* ---------- rede ---------- */
+  async function api(path, o, again) {
+    o = o || {};
+    var h = { apikey: CFG.key, 'Content-Type': 'application/json' };
+    if (T && T.token && !o.anon) h.Authorization = 'Bearer ' + T.token;
+    if (o.pref) h.Prefer = o.pref;
+    var r = await fetch(CFG.url + path, { method: o.m || 'GET', headers: h, body: o.b ? JSON.stringify(o.b) : undefined });
+    if (r.status === 401 && T && !o.anon && !again) { await renew(); return api(path, o, 1); }
+    var t = await r.text(), j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+    if (!r.ok) { var er = new Error((j && (j.msg || j.message || j.error_description)) || ('Erro ' + r.status)); er.status = r.status; er.code = j && j.code; throw er; }
+    return j;
+  }
+  function save(j) {
+    T = { token: j.access_token, refresh: j.refresh_token, id: j.user.id, email: (j.user.email || (T && T.email) || '').toLowerCase() };
+    put('gc_sessao', JSON.stringify({ refresh: T.refresh, id: T.id, email: T.email })); Cloud.email = T.email;
+  }
+  function renew() {
+    if (!renewing) renewing = api('/auth/v1/token?grant_type=refresh_token', { m: 'POST', b: { refresh_token: T.refresh }, anon: 1 }).then(save).finally(function () { renewing = null; });
+    return renewing;
+  }
+  var friendly = function (e) {
+    var m = String(e && e.message || e);
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Sem conexão com a internet.';
+    if (/Invalid login/i.test(m)) return 'E-mail ou senha incorretos.';
+    if (/already registered|already been registered/i.test(m)) return 'Este e-mail já tem conta. Use Entrar.';
+    if (/not confirmed/i.test(m)) return 'Confirme o seu e-mail antes de entrar.';
+    if (/rate limit/i.test(m)) return 'Muitas tentativas. Aguarde um pouco e tente de novo.';
+    return m;
+  };
+
+  /* ---------- sincronização ---------- */
+  function setStatus(s) { Cloud.status = s; var c = $('c-conta'); if (c && Cloud.accountHtml) c.innerHTML = Cloud.accountHtml(); }
+  var hhmm = function () { return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+  async function push() {
+    if (!T || blocked) return;
+    try {
+      await api('/rest/v1/cos_dados?on_conflict=user_id', { m: 'POST', b: { user_id: T.id, dados: DB.exportAll(), atualizado: new Date().toISOString() }, pref: 'resolution=merge-duplicates,return=minimal' });
+      del('gc_pend'); setStatus('Sincronizado às ' + hhmm());
+    } catch (e) {
+      if (!isOwner() && (e.status === 403 || e.code === '42501')) return lock('check');
+      setStatus('Sem conexão: salvo só neste aparelho por enquanto.');
+    }
+  }
+  async function pull() {
+    var l = await api('/rest/v1/cos_dados?user_id=eq.' + T.id + '&select=dados');
+    if (!l || !l[0] || !l[0].dados || !l[0].dados.data) return push();
+    pulling = true;
+    try { DB.importAll(l[0].dados); } finally { pulling = false; }
+    del('gc_pend'); setStatus('Sincronizado às ' + hhmm());
+    if (window.Brand) Brand.apply(); App.update();
+  }
+  async function sync() { if (get('gc_pend')) return push(); return pull(); }
+  DB.onChange(function () {
+    if (!T || pulling) return;
+    put('gc_pend', '1'); setStatus('Salvando…'); clearTimeout(tm); tm = setTimeout(push, 1200);
+  });
+  window.addEventListener('online', function () { if (T && get('gc_pend')) push(); });
+
+  /* ---------- acesso (prazo liberado no painel) ---------- */
+  function lojaInfo() { return api('/rest/v1/cm_lojas?id=eq.' + T.id + '&select=*').then(function (l) { return l && l[0]; }); }
+  async function check() {
+    if (!T || isOwner()) return unlock();
+    var row, ac = null;
+    try { row = await lojaInfo(); } catch (e) { return; } /* sem internet: não bloqueia */
+    if (!row) { try { await register(row); } catch (e) {} }
+    try { ac = await api('/rest/v1/rpc/cos_meu_acesso', { m: 'POST', b: {} }); }
+    catch (e) { if (e.status !== 404) return; ac = undefined; } /* 404 = SQL ainda não rodado */
+    if (ac === undefined) return unlock(); /* sem a função no banco, quem barra é o banco */
+    if (ac && ac.suspenso) return lock('susp');
+    var ate = ac && ac.ate ? new Date(ac.ate) : null;
+    if (!ate || isNaN(ate.getTime())) return lock('novo');
+    if (ate.getTime() <= Date.now()) return lock('venc', ate);
+    unlock(row);
+  }
+  function lock(why, ate) {
+    blocked = true;
+    var msg = { novo: ['Conta criada!', 'Seu acesso será liberado em breve. Fale com o suporte para ativar.'],
+      venc: ['Acesso vencido', 'Seu acesso terminou em ' + (ate ? ate.toLocaleDateString('pt-BR') : 'data anterior') + '. Fale com o suporte para renovar.'],
+      susp: ['Acesso suspenso', 'Seu acesso está suspenso. Fale com o suporte.'],
+      check: ['Acesso não liberado', 'O banco não aceitou salvar seus dados porque o acesso não está liberado. Fale com o suporte.'] }[why] || ['Acesso não liberado', 'Fale com o suporte.'];
+    var zap = String(CFG.supportPhone || '').replace(/\D/g, '');
+    var box = authBox();
+    box.innerHTML = head() + '<h2>' + esc(msg[0]) + '</h2><p class="muted">' + esc(msg[1]) + '</p>' +
+      (zap ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + (zap.length < 12 ? '55' : '') + zap + '?text=' + encodeURIComponent('Olá! Quero liberar o acesso do sistema. E-mail: ' + (T ? T.email : '')) + '">' + Icon('whatsapp') + ' Falar com o suporte</a>' : '') +
+      '<button class="btn ghost" type="button" id="a-again">Já foi liberado? Verificar</button><button class="btn ghost" type="button" id="a-out">Sair</button>' + credit();
+    box.querySelector('#a-again').onclick = async function () { blocked = false; await check(); if (!blocked) sync().catch(function () {}); };
+    box.querySelector('#a-out').onclick = signOut;
+  }
+  function unlock() { blocked = false; var a = $('auth'); if (a) a.remove(); }
+  async function register(row) {
+    if (row) return;
+    var d = {}; try { d = JSON.parse(get('gc_novo') || '{}'); } catch (e) {}
+    await api('/rest/v1/cm_lojas', { m: 'POST', b: { id: T.id, slug: 'cosmeticos-' + T.id.slice(0, 8), dados: { loja: d.neg || '', nome: d.nome || '', zap: d.zap || '', site: CFG.siteName || 'Cosméticos' }, itens: [] }, pref: 'return=minimal' });
+    del('gc_novo');
+  }
+  setInterval(function () { if (T && !document.hidden) check(); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (T && !document.hidden) check(); });
+
+  /* ---------- telas de entrada ---------- */
+  function authBox() {
+    var a = $('auth');
+    if (!a) { a = document.createElement('div'); a.id = 'auth'; a.innerHTML = '<div class="ab"></div>'; document.body.appendChild(a); }
+    return a.firstChild;
+  }
+  function credit() { return '<div class="brandcard"><div class="t">NR SYSTEMS®</div><div class="n">Naiane Ramos da Silva</div><div class="r">ANALISTA DE SISTEMAS</div><div class="d">ANÁLISE E DESENVOLVIMENTO DE SISTEMAS</div><div class="c">© 2026 · Todos os direitos reservados.</div></div>'; }
+  function head() { return '<div class="ah"><img data-logo src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYzVhNDYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwZjMzMjkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNikiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHJlY3QgeD0iMTkwIiB5PSIzMTgiIHdpZHRoPSIxMzIiIGhlaWdodD0iMTA0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxyZWN0IHg9IjIwNCIgeT0iMjYyIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjYyIiByeD0iMTAiIGZpbGw9IiNiN2Q0YzciLz4KICAgIDxwYXRoIGQ9Ik0yMTggMjY2VjE5OEwyOTAgMTI4VjI2NloiIGZpbGw9IiNmMDhhYTgiIHN0cm9rZT0iI2YwOGFhOCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="" width="56" height="56"><b>' + esc((DB.settings().shopName || '').trim() || APP_CONFIG.name) + '</b><span>' + esc(APP_CONFIG.tagline || 'Gestão para loja de cosméticos') + '</span></div>'; }
+  function loginScreen(create) {
+    var b = authBox();
+    b.innerHTML = head() + '<div class="seg"><button type="button" id="a-tl" class="' + (create ? '' : 'on') + '">Entrar</button><button type="button" id="a-tc" class="' + (create ? 'on' : '') + '">Criar conta</button></div>' +
+      '<form class="form" id="a-form" autocomplete="on">' +
+      (create ? '<label class="full">Seu nome<input id="a-nome" autocomplete="name"></label><label class="full">Nome da sua loja<input id="a-neg" autocomplete="organization"></label><label class="full">WhatsApp com DDD<input id="a-zap" type="tel" inputmode="tel" autocomplete="tel"></label>' : '') +
+      '<label class="full">E-mail<input id="a-em" type="email" autocomplete="email"></label>' +
+      '<label class="full">Senha<input id="a-pw" type="password" autocomplete="' + (create ? 'new-password' : 'current-password') + '"></label>' +
+      (create ? '<label class="full">Confirmar senha<input id="a-pw2" type="password" autocomplete="new-password"></label>' : '') +
+      '<p class="msg bad full" id="a-msg" role="alert"></p>' +
+      '<button class="btn full" type="submit" id="a-go">' + (create ? 'Criar conta' : 'Entrar') + '</button>' +
+      (create ? '' : '<button class="btn ghost full" type="button" id="a-forgot">Esqueci a senha</button>') + '</form>' + credit();
+    b.querySelector('#a-tl').onclick = function () { loginScreen(false); };
+    b.querySelector('#a-tc').onclick = function () { loginScreen(true); };
+    var msg = function (t) { b.querySelector('#a-msg').textContent = t || ''; };
+    var v = function (id) { var e = b.querySelector('#' + id); return e ? e.value : ''; };
+    var forgot = b.querySelector('#a-forgot');
+    if (forgot) forgot.onclick = async function () {
+      var em = v('a-em').trim(); if (!em) return msg('Digite o seu e-mail.');
+      try { await api('/rest/v1/rpc/cm_pedir_senha', { m: 'POST', b: { p_email: em }, anon: 1, pref: 'return=minimal' }); msg('Pedido enviado. Aguarde a senha provisória.'); } catch (e) { msg(friendly(e)); }
+    };
+    b.querySelector('#a-form').onsubmit = async function (ev) {
+      ev.preventDefault();
+      var em = v('a-em').trim().toLowerCase(), pw = v('a-pw'), nome = v('a-nome').trim(), neg = v('a-neg').trim(), zap = v('a-zap').replace(/\D/g, '');
+      if (create && (!nome || !neg || zap.length < 10)) return msg('Preencha nome, loja e WhatsApp com DDD.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return msg('E-mail inválido.');
+      if (pw.length < 6) return msg('A senha precisa de pelo menos 6 caracteres.');
+      if (create && pw !== v('a-pw2')) return msg('As senhas não são iguais.');
+      msg('Aguarde…'); b.querySelector('#a-go').disabled = true;
+      try {
+        var j = null;
+        if (create) { try { j = await api('/auth/v1/signup', { m: 'POST', b: { email: em, password: pw }, anon: 1 }); } catch (e) { j = null; } }
+        if (!j || !j.access_token) j = await api('/auth/v1/token?grant_type=password', { m: 'POST', b: { email: em, password: pw }, anon: 1 });
+        T = null; save(j);
+        if (create) put('gc_novo', JSON.stringify({ nome: nome, neg: neg, zap: zap }));
+        if (/^Temp-/.test(pw)) return newPassword();
+        await enter();
+      } catch (e) { msg(friendly(e)); var g = b.querySelector('#a-go'); if (g) g.disabled = false; }
+    };
+  }
+  function newPassword() {
+    var b = authBox();
+    b.innerHTML = head() + '<h2>Crie a sua nova senha</h2><form class="form" id="a-np"><label class="full">Nova senha (6 ou mais)<input id="a-n1" type="password" autocomplete="new-password"></label><p class="msg bad full" id="a-msg"></p><button class="btn full" type="submit">Salvar e entrar</button></form>';
+    b.querySelector('#a-np').onsubmit = async function (ev) {
+      ev.preventDefault(); var n = b.querySelector('#a-n1').value;
+      if (n.length < 6) return (b.querySelector('#a-msg').textContent = 'Use 6 ou mais caracteres.');
+      try { await api('/auth/v1/user', { m: 'PUT', b: { password: n } }); await enter(); } catch (e) { b.querySelector('#a-msg').textContent = friendly(e); }
+    };
+  }
+  async function enter() {
+    var dono = get('gc_dono');
+    if (dono && dono !== T.id) { del('gc_pend'); pulling = true; try { DB.clearAll(); } finally { pulling = false; } }
+    put('gc_dono', T.id);
+    var row = null; try { row = await lojaInfo(); if (!row) { await register(null); } } catch (e) {}
+    await check();
+    if (!blocked) { var a = $('auth'); if (a) a.remove(); try { await sync(); } catch (e) { setStatus('Sem conexão: salvo só neste aparelho por enquanto.'); } }
+    if (window.App) App.update();
+  }
+  async function signOut() {
+    if (get('gc_pend') && !blocked) { await push(); if (get('gc_pend')) return alert('Sem internet: conecte antes de sair para não perder dados.'); }
+    del('gc_sessao'); del('gc_dono'); del('gc_pend'); pulling = true; try { DB.clearAll(); } catch (e) {} location.reload();
+  }
+
+  /* ---------- Configurações > Conta ---------- */
+  Cloud.accountHtml = function () {
+    if (!T) return '';
+    return '<section class="card"><h2>Conta e sincronização</h2><p>' + esc(T.email) + (isOwner() ? ' · ' + '<span class="badge">dona</span>' : '') + '</p><p class="muted">' + esc(Cloud.status || 'Seus dados são salvos no banco a cada alteração.') + '</p><div class="row">' +
+      '<button class="btn ghost" type="button" data-act="cloud-sync">Sincronizar agora</button><button class="btn ghost" type="button" data-act="cloud-out">Sair da conta</button></div></section>';
+  };
+  Actions['cloud-sync'] = async function () { try { setStatus('Sincronizando…'); await push(); await check(); UI.toast('Sincronizado.'); } catch (e) { UI.toast(friendly(e), 'bad'); } };
+  Actions['cloud-out'] = function () { UI.confirm({ title: 'Sair da conta?', text: 'Os dados ficam salvos no banco. Ao entrar de novo eles voltam.' }).then(function (ok) { if (ok) signOut(); }); };
+
+  /* ---------- partida ---------- */
+  var s = null; try { s = JSON.parse(get('gc_sessao')); } catch (e) {}
+  if (s && s.refresh) {
+    T = { token: '', refresh: s.refresh, id: s.id, email: s.email || '' }; Cloud.email = T.email;
+    renew().then(function () { return check(); }).then(function () { if (!blocked) return sync(); }).then(function () { App.update(); })
+      .catch(function (e) {
+        if (e && (e.status === 400 || e.status === 401 || e.status === 403 || /token|session/i.test(e.message))) { del('gc_sessao'); location.reload(); }
+        else setStatus('Sem conexão: salvo só neste aparelho por enquanto.');
+      });
+  } else { loginScreen(false); }
+})();
+
+/* Navegação, menu, tema e inicialização. */
+(function () {
+  'use strict';
+  var $ = U.$, esc = U.esc, C = APP_CONFIG;
+  var NAV = [
+    { id: 'dashboard', name: 'Início', icon: 'home', group: 'Operação' },
+    { id: 'vendas', name: 'Vendas', icon: 'bag', group: 'Operação' },
+    { id: 'produtos', name: 'Produtos', icon: 'box', group: 'Operação' },
+    { id: 'estoque', name: 'Estoque', icon: 'warehouse', group: 'Operação' },
+    { id: 'clientes', name: 'Clientes', icon: 'users', group: 'Cadastros' },
+    { id: 'fornecedores', name: 'Fornecedores', icon: 'truck', group: 'Cadastros' },
+    { id: 'financeiro', name: 'Financeiro', icon: 'wallet', group: 'Gestão' },
+    { id: 'trocas', name: 'Trocas e devoluções', icon: 'swap', group: 'Gestão' },
+    { id: 'relatorios', name: 'Relatórios', icon: 'chart', group: 'Gestão' },
+    { id: 'config', name: 'Configurações', icon: 'settings', group: 'Sistema' }
+  ];
+  var TABS = ['dashboard', 'vendas', 'produtos', 'estoque'];
+  var App = window.App = { cur: 'dashboard' };
+
+  function applyTheme() {
+    var t = DB.settings().theme, r = document.documentElement;
+    if (t === 'dark' || t === 'light') r.setAttribute('data-theme', t); else r.removeAttribute('data-theme');
+  }
+  function applyShell() {
+    var n = DB.settings().shopName || C.name;
+    $('shop-name').textContent = n; document.title = n;
+  }
+  function buildNav() {
+    var groups = [];
+    NAV.forEach(function (n) { var g = groups.filter(function (x) { return x.name === n.group; })[0]; if (!g) groups.push(g = { name: n.group, items: [] }); g.items.push(n); });
+    $('nav').innerHTML = groups.map(function (g) {
+      return '<div><div class="nav-g">' + g.name + '</div>' + g.items.map(function (n) { return '<a href="#' + n.id + '" data-nav="' + n.id + '">' + Icon(n.icon) + '<span>' + esc(n.name) + '</span></a>'; }).join('') + '</div>';
+    }).join('');
+    $('tabbar').innerHTML = TABS.map(function (id) {
+      var n = NAV.filter(function (x) { return x.id === id; })[0];
+      return '<a class="tab" href="#' + id + '" data-nav="' + id + '"><span class="ico">' + Icon(n.icon) + '</span>' + esc(n.name) + '</a>';
+    }).join('') + '<button class="tab" type="button" data-act="more" data-nav="__more"><span class="ico">' + Icon('more') + '</span>Mais</button>';
+  }
+  function mark() {
+    var inTabs = TABS.indexOf(App.cur) >= 0;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      var id = a.getAttribute('data-nav'), on = id === App.cur || (id === '__more' && !inTabs);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function route() {
+    var id = (location.hash || '').replace(/^#\/?/, '');
+    var item = NAV.filter(function (n) { return n.id === id; })[0] || NAV[0];
+    App.cur = item.id;
+    $('page-title').textContent = item.name;
+    $('view').innerHTML = Views[item.id].render();
+    if (Views[item.id].update) Views[item.id].update();
+    mark(); window.scrollTo(0, 0);
+  }
+  App.update = function () { var v = Views[App.cur]; if (v && v.update) v.update(); };
+
+  var pending = false;
+  DB.onChange(function () {
+    if (pending) return; pending = true;
+    setTimeout(function () { pending = false; applyShell(); applyTheme(); Brand.apply(); App.update(); }, 0);
+  });
+
+  /* eventos delegados */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]'); if (!el) return;
+    var fn = Actions[el.dataset.act]; if (fn) fn(el, e);
+  });
+  document.addEventListener('input', function (e) {
+    var el = e.target, d = el.dataset || {};
+    if (d.f) { Filters[d.f] = el.value; App.update(); }
+    else if (d.in && Inputs[d.in]) Inputs[d.in](el);
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target, d = el.dataset || {};
+    if (d.file && Files[d.file]) Files[d.file](el);
+  });
+  document.addEventListener('keydown', function (e) {
+    var el = e.target, d = el.dataset || {};
+    if (e.key === 'Enter' && d.enter && Inputs[d.enter]) { e.preventDefault(); Inputs[d.enter](el); }
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target, name = f.dataset && f.dataset.submit;
+    if (name && Submits[name]) { e.preventDefault(); Submits[name](f); }
+  });
+  window.addEventListener('hashchange', route);
+
+  /* instalação e modo offline */
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installEvt = e; if (App.cur === 'config') App.update(); });
+  window.addEventListener('appinstalled', function () { window.__installEvt = null; if (App.cur === 'config') App.update(); });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.__PREVIEW && !window.__SINGLE) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+
+  buildNav(); applyTheme(); applyShell(); Brand.apply();
+  $('today-chip').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  route();
+})();
+
+</script>
+</body>
+</html>
